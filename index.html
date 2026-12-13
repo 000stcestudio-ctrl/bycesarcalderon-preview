@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- ===========================================================================
+     Hecho por STC Studios — Código fuente original y propiedad intelectual.
+     Proyecto: By César Calderón (@bycesarcalderon)
+     Prohibida la reproducción o plagio total/parcial sin autorización expresa
+     de STC Studios.
+     =========================================================================== -->
+<html lang="es" data-made-by="Hecho por STC Studios">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="STC Studios">
+  <meta name="creator" content="STC Studios">
+  <meta name="copyright" content="Hecho por STC Studios">
   <title>By César Calderón — Escultura · Diseño · Interiorismo</title>
   <meta name="description" content="Esculturas contemporáneas en resina, acero y porcelana del artista guatemalteco César Calderón. Donde el arte se convierte en espacio.">
   <meta name="theme-color" content="#FFFFFF">
@@ -49,6 +58,7 @@
 
   <style>
     /* =========================================================================
+       Hecho por STC Studios — Hoja de estilos original
        SISTEMA DE COLOR (60 % Blanco / 30 % Café solo textos-líneas / 10 % Ocre)
        ========================================================================= */
     :root {
@@ -122,43 +132,76 @@
     }
 
     .type-h1 {
+      font-family: 'Zilla Slab', Georgia, serif;
       font-size: var(--text-h1);
       font-weight: 700;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
+      line-height: 1.24;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .type-h2 {
+      font-family: 'Zilla Slab', Georgia, serif;
       font-size: var(--text-h2);
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.005em;
+      line-height: 1.26;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .type-h3 {
+      font-family: 'Zilla Slab', Georgia, serif;
       font-size: var(--text-h3);
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .type-sub {
+      font-family: 'Zilla Slab', Georgia, serif;
       font-size: var(--text-sub);
       font-weight: 500;
       line-height: 1.5;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
     .type-body {
+      font-family: 'Zilla Slab', Georgia, serif;
       font-size: var(--text-body);
       font-weight: 400;
       line-height: 1.75;
     }
 
     .type-label {
+      font-family: 'Zilla Slab', Georgia, serif;
       font-size: 0.8rem;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       line-height: 1.4;
+    }
+
+    /* Fondo interactivo arquitectónico de "Quién Soy" */
+    .quien-soy-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Micro-marca discreta de autoría por sección (Hecho por STC Studios) */
+    .stc-section-mark {
+      font-family: 'Zilla Slab', Georgia, serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.42;
+      user-select: none;
     }
 
     .visually-hidden:where(:not(:focus-within, :active)) {
@@ -1009,9 +1052,14 @@
           href="https://instagram.com/bycesarcalderon"
           target="_blank"
           rel="noopener noreferrer"
-          class="nav-link inline-flex items-center gap-1.5"
+          class="nav-link inline-flex items-center gap-2"
         >
-          Instagram <span aria-hidden="true" class="text-accent">↗</span>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
         </a>
         <button type="button" data-open-modal class="btn-ocre-outline px-5 py-2.5">
           Adquirir Obra
@@ -1068,7 +1116,12 @@
               rel="noopener noreferrer"
               class="type-label inline-flex items-center gap-2 py-1 text-coffeeMid transition-colors hover:text-accent"
             >
-              Instagram <span aria-hidden="true" class="text-accent">↗</span>
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
             </a>
           </li>
         </ul>
@@ -1084,11 +1137,13 @@
 
   <main id="contenido-principal" class="w-full">
     <!-- =========================================================================
+         Hecho por STC Studios — Sección Hero (#inicio)
          4) HERO (#inicio) — Escultura como BACKGROUND full-bleed + blur(20)->0 1.8s
          ========================================================================= -->
     <section
       id="inicio"
       data-header-zone="dark"
+      data-made-by="Hecho por STC Studios"
       aria-labelledby="hero-heading"
       class="hero-section flex w-full items-center pt-[82px]"
     >
@@ -1143,18 +1198,26 @@
           </div>
         </div>
       </div>
+
+      <span class="stc-section-mark pointer-events-none absolute right-6 bottom-4 z-10 text-white sm:right-10">
+        Hecho por STC Studios
+      </span>
     </section>
 
     <!-- =========================================================================
-         7) QUIÉN SOY — Fondo blanco (#FFFFFF), una columna centrada, Playfair solo en nombre y cita
+         Hecho por STC Studios — Sección Quién Soy (#quien-soy) con fondo interactivo
+         7) QUIÉN SOY — Fondo blanco (#FFFFFF) + Canvas escultórico interactivo
          ========================================================================= -->
     <section
       id="quien-soy"
       data-header-zone="light"
+      data-made-by="Hecho por STC Studios"
       aria-labelledby="quien-soy-heading"
-      class="w-full bg-surface py-24 text-coffee sm:py-32 lg:py-40"
+      class="relative w-full overflow-hidden bg-surface py-24 text-coffee sm:py-32 lg:py-40"
     >
-      <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
+      <canvas id="quien-soy-canvas" class="quien-soy-canvas" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 mx-auto w-full max-w-[1200px] px-6 sm:px-10">
         <!-- REEMPLAZAR: PLACEHOLDER_ARTISTA.jpg — Retrato real del artista cuando esté disponible -->
         <template id="artist-portrait-placeholder">
           <img src="PLACEHOLDER_ARTISTA.jpg" alt="Retrato de César Calderón en su taller" loading="lazy" width="640" height="800">
@@ -1218,12 +1281,17 @@
           </div>
         </div>
       </div>
+
+      <div class="relative z-10 mx-auto mt-14 flex w-full max-w-[1200px] justify-end px-6 sm:px-10">
+        <span class="stc-section-mark text-coffeeMid">Hecho por STC Studios</span>
+      </div>
     </section>
 
     <!-- =========================================================================
+         Hecho por STC Studios — Sección Obra 01 (#galeria)
          5) OBRA 01 — INMERSIÓN I (conserva id="galeria")
          ========================================================================= -->
-    <section id="galeria" aria-labelledby="obra-1-title" class="w-full bg-surface">
+    <section id="galeria" data-made-by="Hecho por STC Studios" aria-labelledby="obra-1-title" class="w-full bg-surface">
       <!-- A & B: Escena de VIDEO sticky 100vh + transición continua blur(0->24px) a blanco -->
       <div class="obra-video-scroll-wrapper" data-video-transition data-header-zone="dark">
         <div class="obra-video-sticky flex items-center">
@@ -1248,7 +1316,7 @@
           <div class="obra-video-overlay mx-auto w-full max-w-[1200px] px-6 sm:px-10" data-vt-text>
             <div class="max-w-[560px] text-white">
               <p class="type-label mb-4 text-white">
-                <span class="text-accent">01</span> / 04
+                <span class="text-accent">01</span> / 03
               </p>
               <h2 id="obra-1-title" class="type-h1 text-white">Inmersión I</h2>
               <p class="type-body mt-4 text-white/92">
@@ -1380,14 +1448,18 @@
             </div>
             <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
           </div>
+          <div class="mt-8 flex justify-end">
+            <span class="stc-section-mark text-coffeeMid">Hecho por STC Studios</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
+         Hecho por STC Studios — Sección Obra 02 (#obra-02)
          5) OBRA 02 — INVERSIÓN
          ========================================================================= -->
-    <section id="obra-02" aria-labelledby="obra-2-title" class="w-full bg-surface">
+    <section id="obra-02" data-made-by="Hecho por STC Studios" aria-labelledby="obra-2-title" class="w-full bg-surface">
       <div class="obra-video-scroll-wrapper" data-video-transition data-header-zone="dark">
         <div class="obra-video-sticky flex items-center">
           <div class="obra-video-media" data-vt-media>
@@ -1411,7 +1483,7 @@
           <div class="obra-video-overlay mx-auto w-full max-w-[1200px] px-6 sm:px-10" data-vt-text>
             <div class="max-w-[560px] text-white">
               <p class="type-label mb-4 text-white">
-                <span class="text-accent">02</span> / 04
+                <span class="text-accent">02</span> / 03
               </p>
               <h2 id="obra-2-title" class="type-h1 text-white">Inversión</h2>
               <p class="type-body mt-4 text-white/92">
@@ -1534,14 +1606,18 @@
             </div>
             <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
           </div>
+          <div class="mt-8 flex justify-end">
+            <span class="stc-section-mark text-coffeeMid">Hecho por STC Studios</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
+         Hecho por STC Studios — Sección Obra 03 (#obra-03)
          5) OBRA 03 — ÁRBOL INF
          ========================================================================= -->
-    <section id="obra-03" aria-labelledby="obra-3-title" class="w-full bg-surface">
+    <section id="obra-03" data-made-by="Hecho por STC Studios" aria-labelledby="obra-3-title" class="w-full bg-surface">
       <div class="obra-video-scroll-wrapper" data-video-transition data-header-zone="dark">
         <div class="obra-video-sticky flex items-center">
           <div class="obra-video-media" data-vt-media>
@@ -1565,7 +1641,7 @@
           <div class="obra-video-overlay mx-auto w-full max-w-[1200px] px-6 sm:px-10" data-vt-text>
             <div class="max-w-[560px] text-white">
               <p class="type-label mb-4 text-white">
-                <span class="text-accent">03</span> / 04
+                <span class="text-accent">03</span> / 03
               </p>
               <h2 id="obra-3-title" class="type-h1 text-white">Árbol INF</h2>
               <p class="type-body mt-4 text-white/92">
@@ -1697,148 +1773,21 @@
             </div>
             <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         5) OBRA 04 — OBRA IV (estructura completa lista para el 4.º video y detalles)
-         ========================================================================= -->
-    <section id="obra-04" aria-labelledby="obra-4-title" class="w-full bg-surface">
-      <!-- REEMPLAZAR: subir assets/obra4-video.mp4, assets/obra4-video.webm y assets/obra4-poster.jpg (no se recibió el 4.º video en los adjuntos) -->
-      <div class="obra-video-scroll-wrapper" data-video-transition data-header-zone="dark">
-        <div class="obra-video-sticky flex items-center">
-          <div class="obra-video-media" data-vt-media>
-            <video
-              data-smart-video
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="assets/obra1-detalle-3.jpg"
-              data-poster="assets/obra1-detalle-3.jpg"
-              aria-label="Video provisional de Obra IV — pendiente de archivo final"
-            >
-              <!-- REEMPLAZAR: cambiar a assets/obra4-video.webm y assets/obra4-video.mp4 -->
-              <source src="assets/obra4-video.webm" type="video/webm">
-              <source src="assets/obra4-video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="obra-video-scrim" aria-hidden="true"></div>
-
-          <div class="obra-video-overlay mx-auto w-full max-w-[1200px] px-6 sm:px-10" data-vt-text>
-            <div class="max-w-[560px] text-white">
-              <p class="type-label mb-4 text-white">
-                <span class="text-accent">04</span> / 04
-              </p>
-              <!-- REEMPLAZAR: nombre, materiales y medidas de la cuarta obra -->
-              <h2 id="obra-4-title" class="type-h1 text-white">Obra IV</h2>
-              <p class="type-body mt-4 text-white/92">
-                <!-- REEMPLAZAR: descripción curatorial breve de la cuarta obra -->
-                Escultura contemporánea concebida para dialogar con la escala arquitectónica y la luz natural del espacio. Disponible bajo consulta privada.
-              </p>
-              <!-- REEMPLAZAR: confirmar con el artista nombre, materiales, medidas y año de Obra IV -->
-              <p class="type-label mt-6 border-t border-white/25 pt-4 text-white/90">
-                Resina y acero · Medidas por confirmar · Pieza única (2025)
-              </p>
-              <div class="mt-8">
-                <button
-                  type="button"
-                  data-open-modal
-                  data-artwork="Obra IV — Consulta de ficha y disponibilidad"
-                  class="btn-ocre-outline px-8 py-3.5"
-                >
-                  Consultar disponibilidad
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="obra-white-veil" data-vt-veil aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <!-- Detalles blancos de Obra IV -->
-      <div data-header-zone="light" class="w-full bg-surface pt-12 pb-16 sm:pt-20 sm:pb-24">
-        <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-          <div class="reveal mb-10 flex items-center gap-4">
-            <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
-            <h3 class="type-sub text-coffee">Detalles · Obra IV</h3>
-          </div>
-
-          <!-- REEMPLAZAR: subir assets/obra4-detalle-1 y assets/obra4-detalle-2 (800/1280/1920 WebP + JPG) -->
-          <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <figure class="reveal">
-              <div class="flex aspect-[4/3] w-full flex-col items-center justify-center border border-coffee/15 bg-surfaceWarm p-8 text-center">
-                <span class="type-label text-accent">04 · Vista 01</span>
-                <p class="type-body mt-2 text-coffeeMid">Espacio reservado para fotografía de detalle 1 de Obra IV</p>
-              </div>
-              <figcaption class="type-label mt-3 text-coffeeMid">Vista principal · Por definir</figcaption>
-            </figure>
-
-            <figure class="reveal" style="transition-delay: 0.1s;">
-              <div class="flex aspect-[4/3] w-full flex-col items-center justify-center border border-coffee/15 bg-surfaceWarm p-8 text-center">
-                <span class="type-label text-accent">04 · Vista 02</span>
-                <p class="type-body mt-2 text-coffeeMid">Espacio reservado para fotografía de detalle 2 de Obra IV</p>
-              </div>
-              <figcaption class="type-label mt-3 text-coffeeMid">Detalle de materialidad · Por definir</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-
-      <!-- Carrusel blanco de Obra IV -->
-      <div data-header-zone="light" class="w-full bg-surface pb-24 sm:pb-32">
-        <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-          <div class="obra-carousel" data-obra-carousel role="region" aria-roledescription="carousel" aria-label="Carrusel de vistas de Obra IV">
-            <div class="mb-6 flex items-center justify-between gap-4 border-b border-coffee/15 pb-4">
-              <p class="type-label text-coffeeMid">Recorrido fotográfico · Obra IV</p>
-              <div class="flex items-center gap-2">
-                <button type="button" data-prev aria-label="Vista anterior de Obra IV" class="obra-carousel-btn">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <button type="button" data-next aria-label="Siguiente vista de Obra IV" class="obra-carousel-btn">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="obra-carousel-track" tabindex="0" role="group" aria-label="Vistas de Obra IV">
-              <!-- REEMPLAZAR: sustituir estos 2 slides provisionales por las imágenes WebP/JPG reales de Obra IV -->
-              <figure class="obra-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 de 2" data-caption="Obra IV — Vista principal pendiente de fotografías definitivas.">
-                <div class="flex aspect-[16/9] w-full flex-col items-center justify-center border border-coffee/15 bg-surfaceWarm p-10 text-center">
-                  <span class="type-label text-accent">Obra IV · 01</span>
-                  <p class="type-sub mt-3 text-coffee">Fotografía principal pendiente de entrega</p>
-                </div>
-              </figure>
-
-              <figure class="obra-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 2" data-caption="Obra IV — Vista de detalle y contexto arquitectónico.">
-                <div class="flex aspect-[16/9] w-full flex-col items-center justify-center border border-coffee/15 bg-surfaceWarm p-10 text-center">
-                  <span class="type-label text-accent">Obra IV · 02</span>
-                  <p class="type-sub mt-3 text-coffee">Vista de contexto arquitectónico pendiente de entrega</p>
-                </div>
-              </figure>
-            </div>
-
-            <div class="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-              <p class="type-body text-coffeeMid" data-carousel-caption>
-                Obra IV — Vista principal pendiente de fotografías definitivas.
-              </p>
-              <nav class="flex items-center gap-1" data-carousel-dots aria-label="Paginación de Obra IV"></nav>
-            </div>
-            <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
+          <div class="mt-8 flex justify-end">
+            <span class="stc-section-mark text-coffeeMid">Hecho por STC Studios</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
+         Hecho por STC Studios — Sección Valor Añadido (#valor-anadido)
          7) VALOR AÑADIDO — Fondo Blanco Cálido (#FAF8F4), textos café, detalles ocre
          ========================================================================= -->
     <section
       id="valor-anadido"
       data-header-zone="light"
+      data-made-by="Hecho por STC Studios"
       aria-labelledby="valor-heading"
       class="w-full border-t border-coffee/15 bg-surfaceWarm py-24 text-coffee sm:py-28"
     >
@@ -1885,14 +1834,18 @@
             </p>
           </div>
         </div>
+        <div class="mt-12 flex justify-end">
+          <span class="stc-section-mark text-coffeeMid">Hecho por STC Studios</span>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- =========================================================================
+       Hecho por STC Studios — Footer y Contacto Directo (#contacto)
        7) FOOTER — Fondo Blanco (#FFFFFF) con línea fina café arriba
        ========================================================================= -->
-  <footer id="contacto" data-header-zone="light" class="w-full border-t border-coffee/20 bg-surface pt-20 pb-12 text-coffee">
+  <footer id="contacto" data-header-zone="light" data-made-by="Hecho por STC Studios" class="w-full border-t border-coffee/20 bg-surface pt-20 pb-12 text-coffee">
     <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
       <div class="grid grid-cols-1 gap-12 border-b border-coffee/15 pb-14 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-5">
@@ -1923,17 +1876,26 @@
               href="https://instagram.com/bycesarcalderon"
               target="_blank"
               rel="noopener noreferrer"
-              class="type-label inline-flex items-center gap-1.5 text-coffee transition-colors hover:text-accent"
+              class="type-label inline-flex items-center gap-2 text-coffee transition-colors hover:text-accent"
             >
-              Instagram <span aria-hidden="true" class="text-accent">↗</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Instagram</span>
             </a>
             <a
               href="https://wa.link/sbjw9q"
               target="_blank"
               rel="noopener noreferrer"
-              class="type-label inline-flex items-center gap-1.5 text-coffee transition-colors hover:text-accent"
+              class="type-label inline-flex items-center gap-2 text-coffee transition-colors hover:text-accent"
             >
-              WhatsApp <span aria-hidden="true" class="text-accent">↗</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                <path d="M20.5 11.8a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 20.5 11.8Z" />
+                <path d="M9.4 9.2c.2-.4.5-.5.8-.4l1.1.5c.3.1.4.4.3.7l-.4 1c.5.9 1.3 1.7 2.2 2.2l1-.4c.3-.1.6 0 .7.3l.5 1.1c.1.3 0 .6-.4.8-.9.5-2.1.4-3.3-.2-1.4-.7-2.6-1.9-3.3-3.3-.6-1.2-.7-2.4-.2-3.3Z" />
+              </svg>
+              <span>WhatsApp</span>
             </a>
           </div>
 
@@ -1947,13 +1909,13 @@
 
       <div class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p class="type-label text-coffeeMid">Escultura Contemporánea · Piezas Únicas</p>
-        <p class="type-label text-coffeeMid">© 2026 By César Calderón. Todos los derechos reservados.</p>
+        <p class="type-label text-coffeeMid">© 2026 By César Calderón · <span class="text-coffee">Hecho por STC Studios</span></p>
       </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       MODAL DE ADQUISICIÓN (Lógica existente conservada, colores en blanco/café/ocre + 4 obras)
+       Hecho por STC Studios — Modal de Adquisición (3 obras + WhatsApp)
        ========================================================================= -->
   <dialog id="acquisition-modal" class="acquisition-dialog" closedby="any" aria-labelledby="modal-title">
     <div class="p-6 sm:p-10">
@@ -2073,8 +2035,6 @@
             <option value="Inmersión I (2025) — Resina epóxica negra, acero">01 · Inmersión I — Resina epóxica negra, acero (45 × 30 × 20 cm)</option>
             <option value="Inversión (2025) — Resina negra y humo, acero crudo">02 · Inversión — Resina negra y humo, acero crudo (68 × 36 × 18 cm)</option>
             <option value="Árbol INF (2025) — Acabado porcelana, eje de acero oscuro">03 · Árbol INF — Acabado porcelana, eje de acero oscuro (95 × 42 × 42 cm)</option>
-            <!-- REEMPLAZAR: actualizar título y datos de Obra IV -->
-            <option value="Obra IV — Consulta de ficha y disponibilidad">04 · Obra IV — Consulta de ficha y disponibilidad</option>
             <option value="Proyecto a medida / Encargo arquitectónico">Proyecto a medida / Encargo arquitectónico</option>
             <option value="Consulta general sobre la colección">Consulta general sobre la colección</option>
           </select>
@@ -2149,8 +2109,11 @@
             rel="noopener noreferrer"
             class="btn-ocre-solid inline-flex w-full items-center justify-center gap-2.5 px-8 py-4 sm:w-auto"
           >
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 11.8a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 20.5 11.8Z" />
+              <path d="M9.4 9.2c.2-.4.5-.5.8-.4l1.1.5c.3.1.4.4.3.7l-.4 1c.5.9 1.3 1.7 2.2 2.2l1-.4c.3-.1.6 0 .7.3l.5 1.1c.1.3 0 .6-.4.8-.9.5-2.1.4-3.3-.2-1.4-.7-2.6-1.9-3.3-3.3-.6-1.2-.7-2.4-.2-3.3Z" />
+            </svg>
             <span>Continuar por WhatsApp</span>
-            <span aria-hidden="true">↗</span>
           </a>
 
           <div class="flex flex-wrap items-center justify-center gap-5 pt-2">
@@ -2167,16 +2130,23 @@
   </dialog>
 
   <!-- =========================================================================
-       JAVASCRIPT VANILLA MODERNO
+       Hecho por STC Studios — JavaScript Vanilla Original
        ========================================================================= -->
   <script>
     (() => {
       'use strict';
 
+      const STUDIO_CREDIT = Object.freeze({
+        credit: 'Hecho por STC Studios',
+        studio: 'STC Studios',
+        project: 'By César Calderón',
+      });
+
       const SITE_CONFIG = {
         whatsappBaseUrl: 'https://wa.link/sbjw9q',
         // TODO: Conectar opcionalmente con Formspree, EmailJS o backend propio
         formEndpoint: '',
+        author: STUDIO_CREDIT.credit,
       };
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2324,7 +2294,7 @@
           return;
         }
 
-        // Si un video no existe (ej. Obra IV provisional), muestra su poster con elegancia
+        // Si algún archivo de video falla al cargar, muestra su poster con elegancia
         videos.forEach((video) => {
           const sources = video.querySelectorAll('source');
           let failedSources = 0;
@@ -3011,10 +2981,152 @@
       }
 
       /* -----------------------------------------------------------------------
-         INICIALIZACIÓN
+         9. FONDO INTERACTIVO DE CINTAS ESCULTÓRICAS EN "QUIÉN SOY" (HTML5 Canvas)
+         Hecho por STC Studios
+         ----------------------------------------------------------------------- */
+      function initQuienSoyCanvas() {
+        const section = document.getElementById('quien-soy');
+        const canvas = document.getElementById('quien-soy-canvas');
+        if (!section || !canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let isVisible = false;
+        let rafId = null;
+        let time = 0;
+
+        const pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999, active: false };
+        const RIBBON_COUNT = 11;
+
+        const resize = () => {
+          const rect = section.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(1, Math.round(rect.width));
+          height = Math.max(1, Math.round(rect.height));
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (prefersReducedMotion.matches) drawFrame(0);
+        };
+
+        const drawFrame = (t) => {
+          ctx.clearRect(0, 0, width, height);
+
+          if (pointer.active) {
+            pointer.x += (pointer.targetX - pointer.x) * 0.08;
+            pointer.y += (pointer.targetY - pointer.y) * 0.08;
+          }
+
+          const stepX = Math.max(18, Math.round(width / 56));
+          const influenceRadius = Math.min(260, Math.max(160, width * 0.22));
+
+          for (let i = 0; i < RIBBON_COUNT; i += 1) {
+            const ratio = (i + 0.7) / (RIBBON_COUNT + 0.4);
+            const baseY = height * ratio;
+            const isOchre = i % 3 === 1;
+
+            ctx.beginPath();
+            ctx.lineWidth = isOchre ? 1.15 : 0.85;
+            ctx.strokeStyle = isOchre
+              ? 'rgba(200, 150, 46, 0.19)'
+              : 'rgba(59, 38, 22, 0.085)';
+
+            for (let x = -stepX; x <= width + stepX; x += stepX) {
+              const waveA = Math.sin(x * 0.0042 + t * 0.45 + i * 0.65) * 16;
+              const waveB = Math.cos(x * 0.0021 - t * 0.28 + i * 1.1) * 10;
+              let y = baseY + waveA + waveB;
+
+              if (pointer.active) {
+                const dx = x - pointer.x;
+                const dy = y - pointer.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < influenceRadius) {
+                  const force = Math.pow(1 - dist / influenceRadius, 2);
+                  const push = (dy >= 0 ? 1 : -1) * force * 44;
+                  y += push;
+                }
+              }
+
+              if (x === -stepX) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          // Sutil halo ocre de interacción alrededor del cursor
+          if (pointer.active) {
+            const glow = ctx.createRadialGradient(
+              pointer.x,
+              pointer.y,
+              0,
+              pointer.x,
+              pointer.y,
+              influenceRadius * 0.85
+            );
+            glow.addColorStop(0, 'rgba(200, 150, 46, 0.09)');
+            glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, width, height);
+          }
+        };
+
+        const loop = () => {
+          if (!isVisible || prefersReducedMotion.matches) {
+            rafId = null;
+            return;
+          }
+          time += 0.016;
+          drawFrame(time);
+          rafId = requestAnimationFrame(loop);
+        };
+
+        section.addEventListener('pointermove', (event) => {
+          const rect = section.getBoundingClientRect();
+          pointer.targetX = event.clientX - rect.left;
+          pointer.targetY = event.clientY - rect.top;
+          if (!pointer.active) {
+            pointer.x = pointer.targetX;
+            pointer.y = pointer.targetY;
+            pointer.active = true;
+          }
+        }, { passive: true });
+
+        section.addEventListener('pointerleave', () => {
+          pointer.active = false;
+        });
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        if (prefersReducedMotion.matches) {
+          drawFrame(0);
+          return;
+        }
+
+        if ('IntersectionObserver' in window) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible && !rafId) rafId = requestAnimationFrame(loop);
+            },
+            { threshold: 0.02 }
+          );
+          obs.observe(section);
+        } else {
+          isVisible = true;
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         INICIALIZACIÓN — Hecho por STC Studios
          ----------------------------------------------------------------------- */
       initSignatureLoaderAndHero();
       initHeaderObserver();
+      initQuienSoyCanvas();
       initSmartVideos();
       initScrollVideoTransitions();
       initScrollReveals();
