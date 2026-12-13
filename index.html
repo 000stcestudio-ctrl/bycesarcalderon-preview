@@ -7,18 +7,19 @@
   <meta name="description" content="Esculturas contemporáneas en resina, acero y porcelana del artista guatemalteco César Calderón. Donde el arte se convierte en espacio.">
   <meta name="theme-color" content="#0C0907">
 
-  <!-- Open Graph para compartir con coleccionistas y arquitectos -->
+  <!-- Open Graph -->
   <meta property="og:title" content="By César Calderón — Donde el arte se convierte en espacio">
   <meta property="og:description" content="Esculturas contemporáneas en resina, acero y porcelana. Piezas únicas para quienes entienden el espacio como una forma de arte.">
+  <meta property="og:image" content="assets/hero-inmersion.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_GT">
 
-  <!-- Preconexión y tipografías editoriales (Cormorant Garamond + Jost) -->
+  <!-- Tipografías editoriales: Cormorant Garamond + Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS vía CDN (sin dependencias de build) -->
+  <!-- Tailwind CSS vía CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -27,13 +28,15 @@
           colors: {
             obsidian: '#0C0907',
             graphite: '#1E140E',
+            steel: '#4A3222',
+            leather: '#7A5233',
             gallery: '#FAF6EF',
             cream: '#EFE6D8',
             porcelain: '#FAF6EF',
-            steel: '#4A3222',
-            ink: '#2B1D14',
             ivory: '#F5EFE4',
             smoke: '#B9A58E',
+            smokeDark: '#6B5A4A',
+            ink: '#2B1D14',
             accent: '#C8962E',
             accentHover: '#E0B152',
           },
@@ -52,25 +55,26 @@
 
   <style>
     /* =========================================================================
-       DESIGN TOKENS — Paleta Cálida Obsidiana · Café · Marfil · Oro Bruñido
+       SISTEMA CROMÁTICO CÁLIDO — Cero grises puros
        ========================================================================= */
     :root {
-      --obsidian: #0C0907;
-      --graphite: #1E140E;
-      --gallery: #FAF6EF;
-      --cream: #EFE6D8;
-      --porcelain: #FAF6EF;
-      --steel: #4A3222;
-      --ink: #2B1D14;
-      --ivory: #F5EFE4;
-      --smoke: #B9A58E;
-      --accent: #C8962E;
-      --accent-hover: #E0B152;
-      --accent-on-light: #8A6418; /* Contraste WCAG AA+ sobre #FAF6EF */
+      --obsidian: #0C0907;      /* Negro tinta: fondo oscuro principal (Hero y Footer) */
+      --graphite: #1E140E;      /* Café espresso: superficie oscura (Galería) */
+      --steel: #4A3222;         /* Nogal: líneas y bordes sutiles */
+      --leather: #7A5233;       /* Cuero: café cálido para acentos estructurales */
+      --gallery: #FAF6EF;       /* Blanco hueso: fondo claro principal (Manifiesto) */
+      --cream: #EFE6D8;         /* Lino: fondo claro secundario (Valor añadido) */
+      --porcelain: #FAF6EF;     /* Texto/superficie clara */
+      --ivory: #F5EFE4;         /* Marfil: texto principal sobre oscuro */
+      --smoke: #B9A58E;         /* Texto secundario sobre oscuro */
+      --smoke-dark: #6B5A4A;    /* Texto secundario sobre claro */
+      --ink: #2B1D14;           /* Texto principal cálido sobre claro */
+      --accent: #C8962E;        /* Ocre: botón principal, líneas finas y números de obra (<5%) */
+      --accent-hover: #E0B152;  /* Ocre claro */
 
       --ease-museum: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-slow: cubic-bezier(0.22, 1, 0.36, 1);
-      --header-height: 82px;
+      --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+      --header-height: 84px;
     }
 
     *, *::before, *::after {
@@ -104,7 +108,6 @@
       overflow-x: clip;
     }
 
-    /* Utilidad de accesibilidad para lectores de pantalla */
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
       clip-path: inset(50%) !important;
@@ -117,7 +120,6 @@
       white-space: nowrap !important;
     }
 
-    /* Enlace saltar al contenido principal */
     .skip-link {
       position: fixed;
       top: 1rem;
@@ -133,45 +135,97 @@
       text-decoration: none;
     }
 
-    /* Indicador de foco de alto contraste para teclado */
     :is(a, button, input, select, textarea, [tabindex]):focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
 
     /* =========================================================================
-       1) HEADER FIJO ADAPTATIVO (Transparente sobre Hero / Claro / Oscuro)
+       1) PRELOADER CINEMATOGRÁFICO (Serious Business + CoMinVi)
        ========================================================================= */
-    .site-header {
-      background-color: transparent;
-      border-bottom: 1px solid transparent;
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--obsidian);
       color: var(--ivory);
-      transition:
-        background-color 0.45s var(--ease-museum),
-        border-color 0.45s var(--ease-museum),
-        color 0.45s var(--ease-museum);
+      transition: transform 1.05s var(--ease-curtain), opacity 0.6s ease;
+      will-change: transform;
     }
 
-    .site-header[data-header-theme="dark"] {
-      background-color: var(--obsidian);
-      border-bottom-color: rgba(74, 50, 34, 0.55);
+    .preloader.is-exiting {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .preloader-bar-track {
+      width: min(260px, 68vw);
+      height: 1px;
+      background-color: rgba(74, 50, 34, 0.75);
+      overflow: hidden;
+    }
+
+    .preloader-bar-fill {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.22s linear;
+    }
+
+    .preloader-counter {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================================
+       2) HEADER "EFECTO VIDRIO" (Galerie Perrotin)
+       ========================================================================= */
+    .site-header {
+      background-color: rgba(12, 9, 7, 0.55);
+      backdrop-filter: blur(16px) saturate(120%);
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border-bottom: 1px solid rgba(200, 150, 46, 0.18);
       color: var(--ivory);
+      transition:
+        background-color 0.5s var(--ease-museum),
+        border-color 0.5s var(--ease-museum),
+        color 0.5s var(--ease-museum);
     }
 
     .site-header[data-header-theme="light"] {
-      background-color: var(--gallery);
-      border-bottom-color: rgba(74, 50, 34, 0.2);
+      background-color: rgba(250, 246, 239, 0.72);
+      border-bottom-color: rgba(200, 150, 46, 0.18);
       color: var(--obsidian);
     }
 
-    /* Adaptación automática del logo.svg monocromático en fondos oscuros y claros */
-    .logo-mark {
-      filter: brightness(0) invert(1);
-      transition: filter 0.45s var(--ease-museum), opacity 0.35s ease;
+    /* Cambio limpio de logo marfil ↔ negro tinta según fondo */
+    .header-logo-ivory {
+      opacity: 1;
+      transition: opacity 0.4s ease;
     }
 
-    .site-header[data-header-theme="light"] .logo-mark {
-      filter: brightness(0);
+    .header-logo-obsidian {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .site-header[data-header-theme="light"] .header-logo-ivory {
+      opacity: 0;
+    }
+
+    .site-header[data-header-theme="light"] .header-logo-obsidian {
+      opacity: 1;
     }
 
     .nav-link {
@@ -180,7 +234,7 @@
       font-weight: 400;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(245, 239, 228, 0.86);
+      color: rgba(245, 239, 228, 0.88);
       transition: color 0.35s ease;
     }
 
@@ -191,7 +245,7 @@
       bottom: -4px;
       width: 100%;
       height: 1px;
-      background: var(--accent-hover);
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: right;
       transition: transform 0.5s var(--ease-museum);
@@ -213,14 +267,9 @@
 
     .site-header[data-header-theme="light"] .nav-link:hover,
     .site-header[data-header-theme="light"] .nav-link:focus-visible {
-      color: var(--accent-on-light);
+      color: var(--leather);
     }
 
-    .site-header[data-header-theme="light"] .nav-link::after {
-      background: var(--accent);
-    }
-
-    /* Botón hamburguesa móvil adaptativo */
     .hamburger-btn {
       border: 1px solid rgba(74, 50, 34, 0.75);
       color: var(--ivory);
@@ -233,16 +282,11 @@
     }
 
     .site-header[data-header-theme="light"] .hamburger-btn {
-      border-color: rgba(74, 50, 34, 0.3);
+      border-color: rgba(74, 50, 34, 0.32);
       color: var(--obsidian);
     }
 
-    .site-header[data-header-theme="light"] .hamburger-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent-on-light);
-    }
-
-    /* Botón de lujo del Header y Galería */
+    /* Botones de acción (Ocre <5% de pantalla) */
     .btn-header-cta {
       border: 1px solid var(--accent);
       color: var(--ivory);
@@ -261,17 +305,9 @@
     }
 
     .site-header[data-header-theme="light"] .btn-header-cta {
-      border-color: var(--accent);
       color: var(--obsidian);
     }
 
-    .site-header[data-header-theme="light"] .btn-header-cta:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--obsidian);
-    }
-
-    /* Botón principal dorado */
     .btn-gold-solid {
       border: 1px solid var(--accent);
       background-color: var(--accent);
@@ -279,17 +315,14 @@
       letter-spacing: 0.18em;
       transition:
         background-color 0.35s var(--ease-museum),
-        border-color 0.35s var(--ease-museum),
-        color 0.35s ease;
+        border-color 0.35s var(--ease-museum);
     }
 
     .btn-gold-solid:hover {
       background-color: var(--accent-hover);
       border-color: var(--accent-hover);
-      color: var(--obsidian);
     }
 
-    /* Botón de lujo con barrido sutil de brillo (sección Quién Soy) */
     .btn-luxury-sheen {
       position: relative;
       overflow: hidden;
@@ -297,10 +330,7 @@
       color: var(--ivory);
       border: 1px solid var(--obsidian);
       letter-spacing: 0.18em;
-      transition:
-        background-color 0.5s var(--ease-museum),
-        border-color 0.5s var(--ease-museum),
-        color 0.5s ease;
+      transition: background-color 0.5s var(--ease-museum), border-color 0.5s var(--ease-museum);
     }
 
     .btn-luxury-sheen::before {
@@ -331,18 +361,22 @@
     .btn-luxury-sheen:hover {
       border-color: var(--accent-hover);
       background-color: var(--graphite);
-      color: var(--ivory);
     }
 
     /* =========================================================================
-       2) HERO — Fondo plano #0C0907, fotografía real con blur-to-focus 1.8s
+       3) HERO — Minimalismo Abstracto & Tipografía Gigante (Matteo Cibic)
        ========================================================================= */
     .hero-section {
       min-height: 100svh;
       background-color: var(--obsidian);
     }
 
-    /* Escenario con perspectiva 3D suave (máx. ±3°) */
+    .hero-display-title {
+      font-size: clamp(2.85rem, 5.6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
+
     .hero-stage {
       perspective: 1200px;
       transform-style: preserve-3d;
@@ -354,7 +388,6 @@
       will-change: transform;
     }
 
-    /* Estado inicial Blur-to-Focus de 1.8s */
     .hero-sculpture-visual {
       position: relative;
       transform-style: preserve-3d;
@@ -386,7 +419,7 @@
       }
     }
 
-    /* Fusión radial de bordes para integrar la foto con el fondo plano #0C0907 */
+    /* Fusión radial suave de los bordes del hero contra #0C0907 */
     .hero-image-blend {
       -webkit-mask-image: radial-gradient(
         ellipse 51% 51% at 50% 49%,
@@ -402,11 +435,10 @@
       );
     }
 
-    /* Entrada escalonada de textos del Hero tras el desenfoque */
     @media (prefers-reduced-motion: no-preference) {
       .hero-stagger {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(24px);
         transition:
           opacity 1.25s var(--ease-museum),
           transform 1.25s var(--ease-museum);
@@ -418,12 +450,11 @@
       }
     }
 
-    /* Indicador animado de scroll */
     .scroll-line-track {
       position: relative;
       width: 1px;
       height: 44px;
-      background: rgba(74, 50, 34, 0.7);
+      background: rgba(74, 50, 34, 0.72);
       overflow: hidden;
     }
 
@@ -438,34 +469,26 @@
 
     @media (prefers-reduced-motion: no-preference) {
       .scroll-line-runner {
-        animation: scrollPulse 2.4s var(--ease-slow) infinite;
+        animation: scrollPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
       }
     }
 
     @keyframes scrollPulse {
-      0% {
-        transform: translateY(-100%);
-        opacity: 0;
-      }
-      30% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(240%);
-        opacity: 0;
-      }
+      0% { transform: translateY(-100%); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(240%); opacity: 0; }
     }
 
     /* =========================================================================
-       REVELADO AL SCROLL (IntersectionObserver)
+       REVELADO AL SCROLL
        ========================================================================= */
     @media (prefers-reduced-motion: no-preference) {
       .reveal {
         opacity: 0;
         transform: translateY(28px);
         transition:
-          opacity 1.2s var(--ease-museum),
-          transform 1.2s var(--ease-museum);
+          opacity 1.25s var(--ease-museum),
+          transform 1.25s var(--ease-museum);
       }
 
       .reveal.is-revealed {
@@ -475,173 +498,110 @@
     }
 
     /* =========================================================================
-       GALERÍA CURADA — Zoom suave 1.03 (600 ms) y carrusel listo para 3-4 vistas
+       4) GALERÍA INMERSIVA (Monet 100) + TRANSPARENCIAS (Norman Mooney)
        ========================================================================= */
-    .artwork-card {
-      border: 1px solid rgba(74, 50, 34, 0.62);
-      background-color: var(--graphite);
-      transition: border-color 0.55s ease;
+    .glass-plaque {
+      background: rgba(12, 9, 7, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(74, 50, 34, 0.65);
     }
 
-    .artwork-media-inner {
+    .glass-pill-bar {
+      background: rgba(12, 9, 7, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 150, 46, 0.22);
+    }
+
+    .exhibit-stage {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--obsidian);
+    }
+
+    /* Capas superpuestas de vistas (crossfade sedoso + hover a 2ª vista) */
+    .exhibit-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 700ms var(--ease-museum), transform 600ms var(--ease-museum);
+    }
+
+    .exhibit-layer.is-active {
+      opacity: 1;
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .exhibit-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform 600ms var(--ease-museum);
     }
 
+    /* Hover suave a la segunda vista + zoom 1.03 cuando está en la vista 1 */
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .artwork-card:hover .artwork-media-inner {
+      .exhibit-stage[data-active-index="0"][data-video-active="false"]:hover .exhibit-layer[data-view-index="1"] {
+        opacity: 1;
+        z-index: 3;
+      }
+
+      .exhibit-stage[data-video-active="false"]:hover .exhibit-layer.is-active img,
+      .exhibit-stage[data-active-index="0"][data-video-active="false"]:hover .exhibit-layer[data-view-index="1"] img {
         transform: scale(1.03);
       }
     }
 
-    .artwork-card:hover {
-      border-color: var(--accent);
-    }
-
-    /* Estructura de carrusel nativo (CSS Scroll Snap) preparada para 3-4 vistas por obra */
-    .artwork-carousel {
-      position: relative;
-      width: 100%;
-    }
-
-    .artwork-carousel-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      touch-action: manipulation;
-    }
-
-    .artwork-carousel-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .artwork-carousel-track {
-        scroll-behavior: smooth;
-      }
-    }
-
-    .artwork-carousel-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      scroll-snap-align: center;
-      overflow: hidden;
-    }
-
-    .artwork-carousel[data-slide-count="1"] .artwork-carousel-controls,
-    .artwork-carousel[data-slide-count="1"] .artwork-carousel-markers {
-      display: none;
-    }
-
-    .artwork-carousel-controls {
+    /* Capa de video corto inline */
+    .exhibit-video-layer {
       position: absolute;
       inset: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 0.75rem;
-      pointer-events: none;
-    }
-
-    .artwork-carousel-btn {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.5rem;
-      height: 2.5rem;
-      border: 1px solid rgba(74, 50, 34, 0.85);
-      background-color: rgba(12, 9, 7, 0.78);
-      color: var(--ivory);
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
-    }
-
-    .artwork-carousel-btn:hover:not(:disabled) {
-      border-color: var(--accent-hover);
+      z-index: 4;
       background-color: var(--obsidian);
-      color: var(--accent-hover);
-    }
-
-    .artwork-carousel-btn:disabled {
-      opacity: 0.32;
-      cursor: not-allowed;
-    }
-
-    .artwork-carousel-markers {
-      position: absolute;
-      right: 0;
-      bottom: 0.75rem;
-      left: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
+      opacity: 0;
       pointer-events: none;
+      transition: opacity 550ms var(--ease-museum);
     }
 
-    .artwork-carousel-marker {
+    .exhibit-stage[data-video-active="true"] .exhibit-video-layer {
+      opacity: 1;
       pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      min-height: 24px;
-      padding: 0;
-      border: 0;
+    }
+
+    .exhibit-view-btn {
+      min-height: 32px;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 228, 0.76);
+      border: 1px solid transparent;
       background: transparent;
       cursor: pointer;
       touch-action: manipulation;
+      transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
     }
 
-    .artwork-carousel-marker::before {
-      content: '';
-      display: block;
-      width: 8px;
-      height: 8px;
-      border: 1px solid rgba(245, 239, 228, 0.75);
-      background-color: rgba(12, 9, 7, 0.55);
-      transition: width 0.3s var(--ease-museum), background-color 0.3s ease, border-color 0.3s ease;
+    .exhibit-view-btn:hover {
+      color: var(--ivory);
     }
 
-    .artwork-carousel-marker[aria-current="true"]::before {
-      width: 22px;
-      border-color: var(--accent);
+    .exhibit-view-btn[aria-pressed="true"] {
+      color: var(--obsidian);
       background-color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 500;
     }
 
-    /* Manejo limpio de imágenes placeholder con fallback visual (CLS = 0) */
-    img[data-placeholder-img] {
-      transition: opacity 0.5s ease;
-    }
-
-    img[data-img-state="pending"] {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    img[data-img-state="loaded"] {
-      opacity: 1;
-    }
-
-    img[data-img-state="error"] {
-      display: none;
-    }
-
-    .logo-placeholder-img[data-img-state="pending"] {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .logo-placeholder-img[data-img-state="loaded"] {
-      position: static;
-      transform: none;
+    .exhibit-video-btn[aria-pressed="true"] {
+      color: var(--obsidian);
+      background-color: var(--accent);
+      border-color: var(--accent);
     }
 
     /* =========================================================================
@@ -731,7 +691,7 @@
     }
 
     /* =========================================================================
-       MENÚ MÓVIL NATIVO (Navigation Drawer con <dialog> + Scroll Snap)
+       MENÚ MÓVIL NATIVO (<dialog> Navigation Drawer)
        ========================================================================= */
     .Drawer {
       --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
@@ -822,7 +782,7 @@
     }
 
     /* =========================================================================
-       CONTROLES DE FORMULARIO ACCESIBLES (WCAG AA + prevención de zoom iOS)
+       CONTROLES DE FORMULARIO ACCESIBLES
        ========================================================================= */
     .form-input {
       width: 100%;
@@ -843,7 +803,7 @@
     }
 
     .form-input:hover {
-      border-color: rgba(200, 150, 46, 0.65);
+      border-color: var(--leather);
     }
 
     .form-input:focus {
@@ -864,7 +824,6 @@
       color: #F5EFE4;
     }
 
-    /* Estado de error sincronizado (solo tras interacción o intento de envío) */
     .form-input[aria-invalid="true"] {
       border-color: #E07A68;
       background-color: rgba(224, 122, 104, 0.08);
@@ -884,7 +843,6 @@
       gap: 0.38rem;
     }
 
-    /* Radio cards para perfil de adquisición */
     .profile-radio-label {
       display: flex;
       align-items: center;
@@ -933,55 +891,69 @@
     Saltar al contenido principal
   </a>
 
-  <!-- Región viva única para anuncios accesibles de validación -->
+  <!-- Región viva única para anuncios accesibles -->
   <div id="a11y-announcer" aria-live="polite" class="visually-hidden"></div>
 
   <!-- =========================================================================
-       1) HEADER FIJO ADAPTATIVO (Ancho completo; contenido en max-w-[1200px])
+       1) PRELOADER CINEMATOGRÁFICO (Serious Business + CoMinVi)
+       ========================================================================= -->
+  <div id="preloader" class="preloader" aria-label="Cargando exhibición de César Calderón">
+    <div class="flex flex-col items-center px-6 text-center">
+      <p class="mb-8 text-[0.62rem] uppercase tracking-monument text-smoke">
+        Exhibición Privada · Escultura Contemporánea
+      </p>
+
+      <img
+        src="assets/logo-ivory.png"
+        alt="By César Calderón"
+        width="220"
+        height="127"
+        class="h-20 w-auto object-contain sm:h-24"
+      >
+
+      <div class="mt-10 flex flex-col items-center gap-4">
+        <div class="preloader-bar-track" aria-hidden="true">
+          <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+        </div>
+        <span
+          id="preloader-counter"
+          class="preloader-counter font-serif text-2xl font-light tracking-[0.2em] text-accent"
+        >
+          00
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2) HEADER "EFECTO VIDRIO" (Galerie Perrotin)
        ========================================================================= -->
   <header
     id="site-header"
-    data-header-theme="hero"
-    class="site-header fixed inset-x-0 top-0 z-40 h-[82px] w-full"
+    data-header-theme="dark"
+    class="site-header fixed inset-x-0 top-0 z-40 h-[84px] w-full"
   >
     <div class="mx-auto flex h-full w-full max-w-[1200px] items-center justify-between px-6 sm:px-10">
-      <!-- Izquierda: Logo original logo.svg (firma + BY CESAR CALDERON en sans-serif) -->
+      <!-- Izquierda: Logo real (cambio suave marfil ↔ obsidiana) -->
       <a href="#inicio" class="group relative inline-flex items-center py-2" aria-label="By César Calderón — Inicio">
-        <!-- REEMPLAZAR / ARCHIVO ORIGINAL: coloca logo.svg en la raíz junto a index.html -->
         <img
-          id="logo"
-          src="logo.svg"
+          src="assets/logo-ivory.png"
           alt="By César Calderón"
-          width="172"
-          height="46"
-          data-placeholder-img
-          data-img-state="pending"
-          data-fallback-id="logo-fallback"
-          class="logo-placeholder-img logo-mark h-10 w-auto object-contain sm:h-11"
+          width="112"
+          height="65"
+          class="header-logo-ivory h-12 w-auto object-contain sm:h-[54px]"
         >
-        <!-- Fallback estrictamente sans-serif si logo.svg aún no está en la carpeta -->
-        <span id="logo-fallback" class="inline-flex flex-col items-start leading-none">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 210 56"
-            class="h-7 w-auto transition-opacity duration-300 group-hover:opacity-80 sm:h-8"
-            fill="none"
-          >
-            <path
-              d="M52 22C55 11 49 5 40 11C24 22 11 43 20 50C29 57 52 43 66 32C71 28 74 24 70 23C65 22 61 30 67 33C73 36 83 29 90 23C95 19 97 25 104 26C113 27 124 20 132 20C139 20 142 24 150 21C165 16 182 10 198 3"
-              stroke="currentColor"
-              stroke-width="2.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span class="mt-0.5 pl-0.5 font-sans text-[0.62rem] font-normal tracking-[0.28em] uppercase">
-            BY CESAR CALDERON
-          </span>
-        </span>
+        <img
+          src="assets/logo-obsidian.png"
+          alt=""
+          aria-hidden="true"
+          width="112"
+          height="65"
+          class="header-logo-obsidian pointer-events-none absolute left-0 h-12 w-auto object-contain sm:h-[54px]"
+        >
       </a>
 
-      <!-- Derecha: Navegación escritorio (visible en escritorio, oculta en móvil) -->
+      <!-- Derecha: Navegación escritorio -->
       <nav aria-label="Navegación principal" class="hidden items-center gap-7 md:flex lg:gap-9">
         <a href="#galeria" class="nav-link">Galería</a>
         <a href="#quien-soy" class="nav-link">Quién Soy</a>
@@ -1004,7 +976,7 @@
         </button>
       </nav>
 
-      <!-- Botón hamburguesa: estrictamente solo en móvil -->
+      <!-- Hamburguesa solo en móvil -->
       <div class="flex items-center md:hidden">
         <button
           id="drawer-open"
@@ -1024,26 +996,18 @@
     </div>
   </header>
 
-  <!-- Menú Móvil en Top Layer (<dialog> Navigation Drawer) -->
+  <!-- Menú Móvil en Top Layer -->
   <dialog id="mobile-drawer" class="Drawer" aria-label="Menú de navegación">
     <div class="Drawer-scroller">
       <nav class="Drawer-sheet px-8 py-7" aria-label="Navegación móvil">
         <div class="flex items-center justify-between border-b border-steel/60 pb-6">
-          <span class="relative inline-flex items-center">
-            <img
-              src="logo.svg"
-              alt="By César Calderón"
-              width="136"
-              height="36"
-              data-placeholder-img
-              data-img-state="pending"
-              data-fallback-id="drawer-logo-fallback"
-              class="logo-placeholder-img logo-mark h-8 w-auto object-contain"
-            >
-            <span id="drawer-logo-fallback" class="font-sans text-[0.68rem] font-normal tracking-[0.26em] text-ivory uppercase">
-              BY CESAR CALDERON
-            </span>
-          </span>
+          <img
+            src="assets/logo-ivory.png"
+            alt="By César Calderón"
+            width="96"
+            height="56"
+            class="h-11 w-auto object-contain"
+          >
           <button
             id="drawer-close"
             type="button"
@@ -1104,47 +1068,47 @@
 
   <main id="contenido-principal" class="w-full">
     <!-- =========================================================================
-         2) HERO — Fondo plano #0C0907, fotografía real Inmersión I y blur-to-focus 1.8s
+         3) HERO — Minimalismo Abstracto & Tipografía Gigante (Matteo Cibic)
          ========================================================================= -->
     <section
       id="inicio"
-      data-header-surface="hero"
+      data-header-surface="dark"
       aria-labelledby="hero-heading"
-      class="hero-section relative flex w-full flex-col justify-between overflow-hidden pt-[106px] pb-10 sm:pt-[118px] sm:pb-12"
+      class="hero-section relative flex w-full flex-col justify-between overflow-hidden pt-[112px] pb-10 sm:pt-[124px] sm:pb-12"
     >
-      <div class="relative z-10 mx-auto grid w-full max-w-[1200px] flex-1 grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12">
-        <!-- Columna de Texto Editorial -->
+      <div class="relative z-10 mx-auto grid w-full max-w-[1200px] flex-1 grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-10">
+        <!-- Columna Editorial Asimétrica -->
         <div class="order-2 flex flex-col items-start lg:order-1 lg:col-span-5">
           <p
             data-hero-stagger
-            style="transition-delay: 0.45s;"
-            class="hero-stagger mb-5 flex items-center gap-3 text-[0.68rem] font-normal uppercase tracking-monument text-accent sm:text-xs"
+            style="transition-delay: 0.35s;"
+            class="hero-stagger mb-6 flex items-center gap-3 text-[0.68rem] font-normal uppercase tracking-monument text-smoke"
           >
-            <span aria-hidden="true" class="inline-block h-px w-7 bg-accent/80"></span>
+            <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
             Escultura · Diseño · Interiorismo
           </p>
 
           <h1
             id="hero-heading"
             data-hero-stagger
-            style="transition-delay: 0.68s;"
-            class="hero-stagger font-serif text-[2.65rem] font-light leading-[1.06] tracking-[-0.01em] text-ivory sm:text-6xl xl:text-[4.25rem]"
+            style="transition-delay: 0.55s;"
+            class="hero-stagger hero-display-title font-serif font-light text-ivory"
           >
             Donde el arte se convierte en <em class="font-light italic text-ivory">espacio.</em>
           </h1>
 
           <p
             data-hero-stagger
-            style="transition-delay: 0.92s;"
-            class="hero-stagger mt-7 max-w-[32rem] text-[0.96rem] font-light leading-[1.82] text-ivory/78 sm:text-[1.03rem]"
+            style="transition-delay: 0.78s;"
+            class="hero-stagger mt-8 max-w-[29rem] text-[0.96rem] font-light leading-[1.85] text-smoke sm:text-[1.02rem]"
           >
             Esculturas en resina, acero y porcelana que suspenden el cuerpo y el movimiento en el aire. Piezas únicas para quienes entienden el espacio como una forma de arte.
           </p>
 
           <div
             data-hero-stagger
-            style="transition-delay: 1.15s;"
-            class="hero-stagger mt-10 flex flex-wrap items-center gap-x-8 gap-y-5"
+            style="transition-delay: 0.98s;"
+            class="hero-stagger mt-11 flex flex-wrap items-center gap-x-8 gap-y-5"
           >
             <a
               href="#galeria"
@@ -1162,7 +1126,7 @@
           </div>
         </div>
 
-        <!-- Columna Derecha: Fotografía real "Inmersión I" centrada (max-height 70vh, object-fit contain) -->
+        <!-- Columna Escultórica: Inmersión I real, max-h 70vh, blur-to-focus 1.8s, parallax ±3° -->
         <div class="hero-stage order-1 flex flex-col items-center justify-center lg:order-2 lg:col-span-7">
           <div id="hero-tilt-rig" class="hero-tilt-rig relative flex w-full items-center justify-center">
             <div id="hero-sculpture-visual" class="hero-sculpture-visual flex w-full items-center justify-center">
@@ -1185,18 +1149,17 @@
             </div>
           </div>
 
-          <!-- Etiqueta curatorial bajo la escultura protagonista -->
           <p
             data-hero-stagger
-            style="transition-delay: 1.3s;"
-            class="hero-stagger mt-5 text-center text-[0.68rem] uppercase tracking-monument text-smoke"
+            style="transition-delay: 1.15s;"
+            class="hero-stagger mt-5 text-center text-[0.66rem] uppercase tracking-monument text-smoke"
           >
             Inmersión I — Resina epóxica negra · Pieza única
           </p>
         </div>
       </div>
 
-      <!-- Indicador inferior de scroll pausado -->
+      <!-- Indicador inferior de scroll -->
       <div class="relative z-10 mt-8 flex justify-center">
         <a
           href="#quien-soy"
@@ -1212,23 +1175,22 @@
     </section>
 
     <!-- =========================================================================
-         3) SECCIÓN "QUIÉN SOY" — Fondo #FAF6EF a ancho completo, una columna centrada
+         4) MANIFIESTO — Fondo Blanco Hueso (#FAF6EF), espacio negativo y calma
          ========================================================================= -->
     <section
       id="quien-soy"
       data-header-surface="light"
       aria-labelledby="quien-soy-heading"
-      class="w-full bg-gallery py-28 text-ink sm:py-36 lg:py-44"
+      class="w-full bg-gallery py-28 text-ink sm:py-40 lg:py-48"
     >
       <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <!-- REEMPLAZAR: PLACEHOLDER_ARTISTA.jpg — Retrato real del escultor César Calderón (oculto mientras no haya foto real; sin marco beige) -->
+        <!-- REEMPLAZAR: PLACEHOLDER_ARTISTA.jpg — Retrato real del escultor cuando esté disponible -->
         <template id="artist-portrait-placeholder">
-          <img src="PLACEHOLDER_ARTISTA.jpg" alt="Retrato de César Calderón en su estudio" loading="lazy" width="640" height="800">
+          <img src="PLACEHOLDER_ARTISTA.jpg" alt="Retrato de César Calderón en su taller" loading="lazy" width="640" height="800">
         </template>
 
-        <!-- Layout editorial centrado de una columna mientras no se incorpore retrato real -->
         <div class="reveal mx-auto flex max-w-[740px] flex-col items-center text-center">
-          <p class="mb-6 flex items-center justify-center gap-4 text-[0.7rem] font-medium uppercase tracking-monument text-[#8A6418]">
+          <p class="mb-7 flex items-center justify-center gap-4 text-[0.68rem] font-medium uppercase tracking-monument text-leather">
             <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
             Manifiesto · El Artista
             <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
@@ -1236,13 +1198,12 @@
 
           <h2
             id="quien-soy-heading"
-            class="font-serif text-4xl font-light leading-[1.08] text-obsidian sm:text-5xl lg:text-[3.75rem]"
+            class="font-serif text-5xl font-light leading-[1.04] text-obsidian sm:text-6xl lg:text-[4.35rem]"
           >
             Quién <em class="italic">Soy</em>
           </h2>
 
-          <!-- Texto principal en Jost 400 (#2B1D14) con amplio aire editorial -->
-          <div class="mt-10 space-y-6 font-sans text-[1.04rem] font-normal leading-[1.92] text-[#2B1D14] sm:text-[1.12rem]">
+          <div class="mt-11 space-y-6 font-sans text-[1.04rem] font-normal leading-[1.95] text-ink sm:text-[1.12rem]">
             <p>
               Soy César Calderón, escultor y diseñador guatemalteco. Trabajo en la frontera entre el arte y la arquitectura: cuerpos que flotan, cintas que se despliegan como piedra convertida en tela, acero que enmarca el vacío.
             </p>
@@ -1251,18 +1212,17 @@
             </p>
           </div>
 
-          <!-- Disciplina y materialidad centradas -->
-          <dl class="mt-12 grid w-full grid-cols-1 gap-8 border-t border-steel/20 pt-10 sm:grid-cols-3">
+          <dl class="mt-14 grid w-full grid-cols-1 gap-8 border-t border-steel/20 pt-10 sm:grid-cols-3">
             <div>
-              <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#8A6418]">Materiales</dt>
+              <dt class="text-[0.64rem] font-medium uppercase tracking-editorial text-leather">Materiales</dt>
               <dd class="mt-2 font-serif text-xl text-obsidian">Resina, Acero, Porcelana</dd>
             </div>
             <div>
-              <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#8A6418]">Ediciones</dt>
+              <dt class="text-[0.64rem] font-medium uppercase tracking-editorial text-leather">Ediciones</dt>
               <dd class="mt-2 font-serif text-xl text-obsidian">Piezas únicas numeradas</dd>
             </div>
             <div>
-              <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#8A6418]">Alcance</dt>
+              <dt class="text-[0.64rem] font-medium uppercase tracking-editorial text-leather">Alcance</dt>
               <dd class="mt-2 font-serif text-xl text-obsidian">Colecciones privadas globales</dd>
             </div>
           </dl>
@@ -1272,11 +1232,11 @@
         <div class="reveal mx-auto mt-24 flex max-w-[740px] flex-col items-center text-center sm:mt-32">
           <span aria-hidden="true" class="mb-10 block h-px w-24 bg-accent"></span>
 
-          <blockquote class="max-w-2xl font-serif text-3xl font-light italic leading-snug text-obsidian sm:text-4xl lg:text-[2.85rem]">
+          <blockquote class="max-w-2xl font-serif text-3xl font-light italic leading-snug text-obsidian sm:text-4xl lg:text-[3rem]">
             “Cada obra es única. Cada espacio, también.”
           </blockquote>
 
-          <div class="mt-10 flex flex-col items-center">
+          <div class="mt-11 flex flex-col items-center">
             <button
               type="button"
               data-open-modal
@@ -1284,7 +1244,7 @@
             >
               Comprar Ahora / Adquirir Obra
             </button>
-            <p class="mt-4 font-sans text-[0.72rem] font-normal uppercase tracking-editorial text-steel">
+            <p class="mt-4 font-sans text-[0.7rem] font-normal uppercase tracking-editorial text-smokeDark">
               Respuesta personal en menos de 24 h
             </p>
           </div>
@@ -1293,149 +1253,158 @@
     </section>
 
     <!-- =========================================================================
-         4) GALERÍA CURADA — Fondo Obsidiana #0C0907 a ancho completo
+         5) GALERÍA INMERSIVA (Monet 100 + Norman Mooney) — Fondo Café Espresso #1E140E
+         Cada obra posee su propio ritmo, proporción, 3-4 vistas, hover y video corto
          ========================================================================= -->
     <section
       id="galeria"
       data-header-surface="dark"
       aria-labelledby="galeria-heading"
-      class="w-full bg-obsidian py-24 text-ivory sm:py-32 lg:py-40"
+      class="w-full bg-graphite py-28 text-ivory sm:py-36 lg:py-44"
     >
       <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <!-- Encabezado de Galería -->
-        <div class="reveal mb-16 flex flex-col justify-between gap-8 border-b border-steel/60 pb-10 lg:mb-24 lg:flex-row lg:items-end">
+        <!-- Encabezado Editorial de Sala -->
+        <div class="reveal mb-20 flex flex-col justify-between gap-8 border-b border-steel pb-12 lg:mb-28 lg:flex-row lg:items-end">
           <div>
-            <p class="mb-4 flex items-center gap-3 text-[0.7rem] uppercase tracking-monument text-accent">
-              <span aria-hidden="true" class="inline-block h-px w-8 bg-accent/85"></span>
-              Colección Curada
+            <p class="mb-5 flex items-center gap-3 text-[0.68rem] uppercase tracking-monument text-smoke">
+              <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
+              Sala de Exhibición · Colección Curada
             </p>
             <h2
               id="galeria-heading"
-              class="font-serif text-4xl font-light leading-[1.08] text-ivory sm:text-5xl lg:text-[3.5rem]"
+              class="font-serif text-5xl font-light leading-[1.03] text-ivory sm:text-6xl lg:text-[4.25rem]"
             >
               Obras <em class="italic">Seleccionadas</em>
             </h2>
           </div>
 
-          <p class="max-w-md text-sm font-light leading-relaxed text-smoke sm:text-[0.95rem]">
-            Esculturas concebidas para dialogar con la luz natural y la arquitectura. Cada obra se entrega firmada, numerada y acompañada de certificado de autenticidad.
+          <p class="max-w-sm text-sm font-light leading-[1.85] text-smoke sm:text-[0.95rem]">
+            Explora cada escultura desde múltiples ángulos, detalle macro, contexto arquitectónico y estudio en movimiento.
           </p>
         </div>
 
-        <!-- Cuadrícula Asimétrica de Galería -->
-        <div class="gallery-grid grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <!-- OBRA 1: Inmersión I (Fotografía real + carrusel listo para 3-4 vistas) -->
-          <article class="artwork-card reveal group flex flex-col lg:col-span-7">
-            <div
-              class="artwork-carousel aspect-[4/5] w-full overflow-hidden bg-gallery"
-              data-artwork-carousel
-              data-slide-count="1"
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Vistas de Inmersión I"
-            >
-              <!-- Controles Anterior / Siguiente (visibles automáticamente al añadir 2-4 vistas) -->
-              <div class="artwork-carousel-controls">
-                <button
-                  type="button"
-                  data-direction="previous"
-                  aria-label="Vista anterior de Inmersión I"
-                  class="artwork-carousel-btn"
-                >
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  data-direction="next"
-                  aria-label="Siguiente vista de Inmersión I"
-                  class="artwork-carousel-btn"
-                >
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
-              </div>
-
-              <!-- Pista deslizable con Scroll Snap nativo (añade más .artwork-carousel-slide para 3-4 vistas) -->
-              <div class="artwork-carousel-track h-full w-full" tabindex="0" role="group" aria-label="Galería de vistas de Inmersión I">
-                <!-- Vista 1 -->
-                <div
-                  class="artwork-carousel-slide h-full w-full"
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label="1 de 1"
-                  data-marker-name="Vista 1 de Inmersión I"
-                >
-                  <div class="artwork-media-inner relative h-full w-full">
-                    <picture class="block h-full w-full">
-                      <source
-                        type="image/webp"
-                        srcset="assets/galeria-inmersion-800.webp 800w, assets/galeria-inmersion-1280.webp 1280w, assets/galeria-inmersion-1920.webp 1920w"
-                        sizes="(min-width: 1024px) 58vw, 100vw"
-                      >
-                      <img
-                        src="assets/galeria-inmersion.jpg"
-                        alt="Inmersión I — Vista en galería iluminada de la escultura en resina epóxica negra por César Calderón"
-                        loading="lazy"
-                        width="1024"
-                        height="576"
-                        class="h-full w-full object-cover object-[54%_50%]"
-                      >
-                    </picture>
-                  </div>
+        <div class="space-y-28 sm:space-y-36 lg:space-y-44">
+          <!-- =================================================================
+               EXHIBICIÓN 01 — INMERSIÓN I (Formato Panorámico Asimétrico 8 / 4)
+               ================================================================= -->
+          <article class="reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <!-- Escenario visual de 4 vistas + video corto -->
+            <div class="lg:col-span-8">
+              <div
+                class="exhibit-stage aspect-[4/5] w-full sm:aspect-[16/10]"
+                data-exhibit-viewer
+                data-active-index="0"
+                data-video-active="false"
+                role="region"
+                aria-label="Explorador de vistas de Inmersión I"
+              >
+                <!-- Vista 1: Galería luminosa (principal) -->
+                <div class="exhibit-layer is-active" data-view-index="0">
+                  <picture>
+                    <source type="image/webp" srcset="assets/galeria-inmersion-800.webp 800w, assets/galeria-inmersion-1280.webp 1280w, assets/galeria-inmersion-1920.webp 1920w" sizes="(min-width: 1024px) 66vw, 100vw">
+                    <img src="assets/galeria-inmersion.jpg" alt="Inmersión I — Vista principal en galería luminosa por César Calderón" loading="lazy" width="1024" height="576" class="object-[54%_50%]">
+                  </picture>
                 </div>
 
-                <!--
-                  PARA AÑADIR VISTAS 2, 3 Y 4 DE ESTA OBRA:
-                  Duplica el bloque .artwork-carousel-slide anterior con tus nuevas fotos
-                  (ej. assets/galeria-inmersion-vista-2-800.webp / 1280 / 1920).
-                  El script detectará las vistas nuevas y activará flechas e indicadores automáticamente.
-                -->
+                <!-- Vista 2: Contexto arquitectónico en madera nogal (se revela al hover) -->
+                <div class="exhibit-layer" data-view-index="1">
+                  <picture>
+                    <source type="image/webp" srcset="assets/inmersion-contexto-800.webp 800w, assets/inmersion-contexto-1280.webp 1280w, assets/inmersion-contexto-1920.webp 1920w" sizes="(min-width: 1024px) 66vw, 100vw">
+                    <img src="assets/inmersion-contexto.jpg" alt="Inmersión I instalada sobre muro arquitectónico de madera nogal" loading="lazy" width="1024" height="576">
+                  </picture>
+                </div>
+
+                <!-- Vista 3: Detalle macro de mano y laca negra -->
+                <div class="exhibit-layer" data-view-index="2">
+                  <picture>
+                    <source type="image/webp" srcset="assets/inmersion-macro-800.webp 800w, assets/inmersion-macro-1280.webp 1280w, assets/inmersion-macro-1920.webp 1920w" sizes="(min-width: 1024px) 66vw, 100vw">
+                    <img src="assets/inmersion-macro.jpg" alt="Inmersión I — Detalle macro de la mano y reflejo especular en resina negra" loading="lazy" width="1024" height="576">
+                  </picture>
+                </div>
+
+                <!-- Vista 4: Estudio oscuro claroscuro -->
+                <div class="exhibit-layer" data-view-index="3">
+                  <picture>
+                    <source type="image/webp" srcset="assets/hero-inmersion-800.webp 800w, assets/hero-inmersion-1280.webp 1280w, assets/hero-inmersion-1920.webp 1920w" sizes="(min-width: 1024px) 66vw, 100vw">
+                    <img src="assets/hero-inmersion.jpg" alt="Inmersión I — Fotografía de estudio en fondo negro obsidiana" loading="lazy" width="1024" height="576">
+                  </picture>
+                </div>
+
+                <!-- Video corto de la obra -->
+                <div class="exhibit-video-layer">
+                  <video
+                    data-exhibit-video
+                    data-src="assets/video-inmersion.mp4"
+                    poster="assets/galeria-inmersion-1280.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-label="Video corto de la escultura Inmersión I en suspensión"
+                    class="h-full w-full object-cover"
+                  ></video>
+                </div>
+
+                <!-- Etiqueta translúcida superior (Norman Mooney) -->
+                <div class="glass-plaque pointer-events-none absolute top-4 left-4 z-10 px-3.5 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
+                  <span class="text-accent">01</span> · Pieza única
+                </div>
+
+                <!-- Selector limpio de 4 vistas + video corto -->
+                <div
+                  class="glass-pill-bar absolute bottom-4 left-4 z-10 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1 p-1"
+                  role="group"
+                  aria-label="Cambiar vista de Inmersión I"
+                >
+                  <button type="button" class="exhibit-view-btn" data-select-view="0" aria-pressed="true">01 Galería</button>
+                  <button type="button" class="exhibit-view-btn" data-select-view="1" aria-pressed="false">02 Espacio</button>
+                  <button type="button" class="exhibit-view-btn" data-select-view="2" aria-pressed="false">03 Macro</button>
+                  <button type="button" class="exhibit-view-btn" data-select-view="3" aria-pressed="false">04 Estudio</button>
+                  <button type="button" class="exhibit-view-btn exhibit-video-btn inline-flex items-center gap-1.5" data-toggle-video aria-pressed="false">
+                    <span aria-hidden="true">▶</span> Video
+                  </button>
+                </div>
               </div>
-
-              <span class="pointer-events-none absolute top-5 left-5 z-20 border border-steel bg-obsidian/85 px-3 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
-                01 / Pieza única
-              </span>
-
-              <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
-              <nav class="artwork-carousel-markers" aria-label="Seleccionar vista de Inmersión I"></nav>
             </div>
 
-            <div class="flex flex-1 flex-col justify-between p-7 sm:p-9">
-              <div>
-                <div class="flex items-baseline justify-between gap-4">
-                  <h3 class="font-serif text-3xl font-light italic text-ivory sm:text-[2.15rem]">Inmersión I</h3>
-                  <span class="text-xs uppercase tracking-editorial text-accent">2025</span>
-                </div>
-
-                <dl class="mt-6 grid grid-cols-1 gap-y-3 border-t border-steel/55 pt-5 text-xs sm:grid-cols-2 sm:gap-x-6">
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Materiales</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Resina epóxica negra, acero</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Medidas</dt>
-                    <dd class="mt-1 font-light text-ivory/90">45 × 30 × 20 cm</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Edición</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Pieza única firmada</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Escala</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Pieza de mesa / suspensión</dd>
-                  </div>
-                </dl>
+            <!-- Placa Curatorial Translúcida (Derecha) -->
+            <div class="flex flex-col lg:col-span-4">
+              <div class="flex items-baseline justify-between border-b border-steel pb-5">
+                <span class="font-serif text-4xl font-light text-accent">01</span>
+                <span class="text-[0.68rem] uppercase tracking-editorial text-smoke">2025 · Pieza única</span>
               </div>
 
-              <div class="mt-8 pt-2">
+              <h3 class="mt-6 font-serif text-4xl font-light italic text-ivory sm:text-[2.8rem]">Inmersión I</h3>
+
+              <p class="mt-4 text-sm font-light leading-[1.85] text-smoke">
+                Figura humana suspendida en caída silenciosa. Superficie de laca negra casi líquida que atrapa cada destello arquitectónico del espacio.
+              </p>
+
+              <dl class="glass-plaque mt-7 grid grid-cols-2 gap-x-5 gap-y-4 p-5 text-xs">
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Materiales</dt>
+                  <dd class="mt-1 font-light text-ivory">Resina epóxica negra, acero</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Medidas</dt>
+                  <dd class="mt-1 font-light text-ivory">45 × 30 × 20 cm</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Edición</dt>
+                  <dd class="mt-1 font-light text-ivory">Única · Firmada</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Instalación</dt>
+                  <dd class="mt-1 font-light text-ivory">Muro / Suspensión</dd>
+                </div>
+              </dl>
+
+              <div class="mt-8">
                 <button
                   type="button"
                   data-open-modal
                   data-artwork="Inmersión I (2025) — Resina negra y acero"
-                  class="btn-header-cta w-full py-3.5 text-[0.68rem] font-medium uppercase sm:w-auto sm:px-8"
+                  class="btn-header-cta w-full py-4 text-[0.68rem] font-medium uppercase sm:w-auto sm:px-9"
                 >
                   Consultar disponibilidad
                 </button>
@@ -1443,148 +1412,240 @@
             </div>
           </article>
 
-          <!-- OBRA 2: Inversión -->
-          <article class="artwork-card reveal group flex flex-col lg:col-span-5 lg:mt-16" style="transition-delay: 0.12s;">
-            <div class="relative aspect-[4/5] w-full overflow-hidden bg-porcelain">
-              <div class="artwork-media-inner relative h-full w-full">
-                <!-- REEMPLAZAR: Fotografía de alta resolución de "Inversión" (figura invertida en marco de acero crudo) -->
-                <img
-                  src="PLACEHOLDER_OBRA_2.jpg"
-                  alt="Inversión — Escultura de figura invertida en resina negra y translúcida sobre marco de acero crudo por César Calderón"
-                  loading="lazy"
-                  width="760"
-                  height="950"
-                  data-placeholder-img
-                  data-img-state="pending"
-                  data-fallback-id="obra-2-fallback"
-                  class="absolute inset-0 z-10 h-full w-full object-cover object-center"
-                >
-
-                <!-- Fallback cálido minimalista mientras no se coloque PLACEHOLDER_OBRA_2.jpg -->
-                <div
-                  id="obra-2-fallback"
-                  class="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_30%,#FAF6EF_0%,#EFE6D8_100%)] p-8 text-center"
-                >
-                  <span class="font-serif text-3xl font-light italic text-obsidian">Inversión</span>
-                  <span class="mt-2 text-[0.64rem] uppercase tracking-monument text-steel">Fotografía de obra · 02</span>
-                </div>
-              </div>
-              <span class="pointer-events-none absolute top-5 left-5 border border-steel bg-obsidian/85 px-3 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
-                02 / Pieza única
-              </span>
-            </div>
-
-            <div class="flex flex-1 flex-col justify-between p-7 sm:p-9">
-              <div>
-                <div class="flex items-baseline justify-between gap-4">
-                  <h3 class="font-serif text-3xl font-light italic text-ivory sm:text-[2.15rem]">Inversión</h3>
-                  <span class="text-xs uppercase tracking-editorial text-accent">2025</span>
-                </div>
-
-                <dl class="mt-6 grid grid-cols-1 gap-y-3 border-t border-steel/55 pt-5 text-xs sm:grid-cols-2 sm:gap-x-6">
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Materiales</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Resina negra y humo, acero crudo</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Medidas</dt>
-                    <dd class="mt-1 font-light text-ivory/90">68 × 36 × 18 cm</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Edición</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Pieza única firmada</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Escala</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Pieza de mesa / pedestal</dd>
-                  </div>
-                </dl>
+          <!-- =================================================================
+               EXHIBICIÓN 02 — INVERSIÓN (Monolito Vertical Invertido 5 / 7)
+               ================================================================= -->
+          <article class="reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <!-- Placa Curatorial (Izquierda en escritorio, debajo en móvil) -->
+            <div class="order-2 flex flex-col lg:order-1 lg:col-span-5">
+              <div class="flex items-baseline justify-between border-b border-steel pb-5">
+                <span class="font-serif text-4xl font-light text-accent">02</span>
+                <span class="text-[0.68rem] uppercase tracking-editorial text-smoke">2025 · Pieza única</span>
               </div>
 
-              <div class="mt-8 pt-2">
+              <h3 class="mt-6 font-serif text-4xl font-light italic text-ivory sm:text-[2.8rem]">Inversión</h3>
+
+              <p class="mt-4 text-sm font-light leading-[1.85] text-smoke">
+                Torso en resina negra sostenido por un marco rígido de acero crudo; sus brazos se disuelven gradualmente en humo translúcido, equilibrando peso y vacío.
+              </p>
+
+              <dl class="glass-plaque mt-7 grid grid-cols-2 gap-x-5 gap-y-4 p-5 text-xs">
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Materiales</dt>
+                  <dd class="mt-1 font-light text-ivory">Resina negra y humo, acero crudo</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Medidas</dt>
+                  <dd class="mt-1 font-light text-ivory">68 × 36 × 18 cm</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Edición</dt>
+                  <dd class="mt-1 font-light text-ivory">Única · Firmada</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Escala</dt>
+                  <dd class="mt-1 font-light text-ivory">Mesa / Pedestal</dd>
+                </div>
+              </dl>
+
+              <div class="mt-8">
                 <button
                   type="button"
                   data-open-modal
                   data-artwork="Inversión (2025) — Resina y marco de acero crudo"
-                  class="btn-header-cta w-full py-3.5 text-[0.68rem] font-medium uppercase"
+                  class="btn-header-cta w-full py-4 text-[0.68rem] font-medium uppercase sm:w-auto sm:px-9"
                 >
                   Consultar disponibilidad
                 </button>
               </div>
             </div>
+
+            <!-- Escenario Escultórico Vertical (Derecha, 3 vistas + video corto) -->
+            <div class="order-1 lg:order-2 lg:col-span-7">
+              <div
+                class="exhibit-stage aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[6/5]"
+                data-exhibit-viewer
+                data-active-index="0"
+                data-video-active="false"
+                role="region"
+                aria-label="Explorador de vistas de Inversión"
+              >
+                <!-- Vista 1: Elevación frontal de museo -->
+                <div class="exhibit-layer is-active" data-view-index="0">
+                  <picture>
+                    <source type="image/webp" srcset="assets/inversion-1-800.webp 800w, assets/inversion-1-1280.webp 1280w, assets/inversion-1-1920.webp 1920w" sizes="(min-width: 1024px) 58vw, 100vw">
+                    <img src="assets/inversion-1.jpg" alt="Inversión — Elevación frontal de la escultura invertida sobre marco de acero crudo" loading="lazy" width="1024" height="576">
+                  </picture>
+                </div>
+
+                <!-- Vista 2: Perspectiva cálida (se revela al hover) -->
+                <div class="exhibit-layer" data-view-index="1">
+                  <picture>
+                    <source type="image/webp" srcset="assets/inversion-2-800.webp 800w, assets/inversion-2-1280.webp 1280w, assets/inversion-2-1920.webp 1920w" sizes="(min-width: 1024px) 58vw, 100vw">
+                    <img src="assets/inversion-2.jpg" alt="Inversión — Vista tres cuartos sobre superficie cálida con iluminación lateral" loading="lazy" width="1024" height="576">
+                  </picture>
+                </div>
+
+                <!-- Vista 3: Detalle macro de brazos translúcidos en humo -->
+                <div class="exhibit-layer" data-view-index="2">
+                  <picture>
+                    <source type="image/webp" srcset="assets/inversion-macro-800.webp 800w, assets/inversion-macro-1280.webp 1280w, assets/inversion-macro-1920.webp 1920w" sizes="(min-width: 1024px) 58vw, 100vw">
+                    <img src="assets/inversion-macro.jpg" alt="Inversión — Detalle macro de los brazos de resina translúcida disolviéndose en humo" loading="lazy" width="1024" height="576">
+                  </picture>
+                </div>
+
+                <!-- Video corto de la obra -->
+                <div class="exhibit-video-layer">
+                  <video
+                    data-exhibit-video
+                    data-src="assets/video-inversion.mp4"
+                    poster="assets/inversion-2-1280.webp"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-label="Video corto de la escultura Inversión"
+                    class="h-full w-full object-cover"
+                  ></video>
+                </div>
+
+                <div class="glass-plaque pointer-events-none absolute top-4 left-4 z-10 px-3.5 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
+                  <span class="text-accent">02</span> · Pieza única
+                </div>
+
+                <div
+                  class="glass-pill-bar absolute bottom-4 left-4 z-10 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1 p-1"
+                  role="group"
+                  aria-label="Cambiar vista de Inversión"
+                >
+                  <button type="button" class="exhibit-view-btn" data-select-view="0" aria-pressed="true">01 Frontal</button>
+                  <button type="button" class="exhibit-view-btn" data-select-view="1" aria-pressed="false">02 Ángulo</button>
+                  <button type="button" class="exhibit-view-btn" data-select-view="2" aria-pressed="false">03 Macro</button>
+                  <button type="button" class="exhibit-view-btn exhibit-video-btn inline-flex items-center gap-1.5" data-toggle-video aria-pressed="false">
+                    <span aria-hidden="true">▶</span> Video
+                  </button>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <!-- OBRA 3: Árbol INF -->
-          <article class="artwork-card reveal group grid grid-cols-1 lg:col-span-12 lg:grid-cols-12" style="transition-delay: 0.16s;">
-            <div class="relative aspect-[4/5] w-full overflow-hidden bg-porcelain sm:aspect-[16/10] lg:col-span-6 lg:aspect-auto lg:min-h-[460px]">
-              <div class="artwork-media-inner relative h-full w-full">
-                <!-- REEMPLAZAR: Fotografía de alta resolución de "Árbol INF" (espiral de cintas blancas acabado porcelana) -->
-                <img
-                  src="PLACEHOLDER_OBRA_3.jpg"
-                  alt="Árbol INF — Escultura en espiral de cintas blancas acabado porcelana sobre eje de acero oscuro por César Calderón"
-                  loading="lazy"
-                  width="860"
-                  height="960"
-                  data-placeholder-img
-                  data-img-state="pending"
-                  data-fallback-id="obra-3-fallback"
-                  class="absolute inset-0 z-10 h-full w-full object-cover object-center"
-                >
-
-                <!-- Fallback cálido minimalista mientras no se coloque PLACEHOLDER_OBRA_3.jpg -->
-                <div
-                  id="obra-3-fallback"
-                  class="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#FAF6EF_0%,#EFE6D8_100%)] p-8 text-center"
-                >
-                  <span class="font-serif text-3xl font-light italic text-obsidian">Árbol INF</span>
-                  <span class="mt-2 text-[0.64rem] uppercase tracking-monument text-steel">Fotografía de obra · 03</span>
-                </div>
+          <!-- =================================================================
+               EXHIBICIÓN 03 — ÁRBOL INF (Lámina Monumental a Ancho Completo)
+               ================================================================= -->
+          <article class="reveal flex flex-col">
+            <!-- Escenario Monumental Full-Width (4 vistas + video corto) -->
+            <div
+              class="exhibit-stage aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-[16/9]"
+              data-exhibit-viewer
+              data-active-index="0"
+              data-video-active="false"
+              role="region"
+              aria-label="Explorador de vistas de Árbol INF"
+            >
+              <!-- Vista 1: Estudio oscuro (porcelana sobre obsidiana) -->
+              <div class="exhibit-layer is-active" data-view-index="0">
+                <picture>
+                  <source type="image/webp" srcset="assets/arbol-1-800.webp 800w, assets/arbol-1-1280.webp 1280w, assets/arbol-1-1920.webp 1920w" sizes="(min-width: 1200px) 1200px, 100vw">
+                  <img src="assets/arbol-1.jpg" alt="Árbol INF — Espiral escultórica de láminas acabado porcelana blanca sobre fondo negro" loading="lazy" width="1024" height="576">
+                </picture>
               </div>
-              <span class="pointer-events-none absolute top-5 left-5 border border-steel bg-obsidian/85 px-3 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
-                03 / Pieza única
-              </span>
+
+              <!-- Vista 2: Contexto arquitectónico monumental en lobby (se revela al hover) -->
+              <div class="exhibit-layer" data-view-index="1">
+                <picture>
+                  <source type="image/webp" srcset="assets/arbol-contexto-800.webp 800w, assets/arbol-contexto-1280.webp 1280w, assets/arbol-contexto-1920.webp 1920w" sizes="(min-width: 1200px) 1200px, 100vw">
+                  <img src="assets/arbol-contexto.jpg" alt="Árbol INF instalado en escala monumental dentro de un vestíbulo arquitectónico en travertino y nogal" loading="lazy" width="1024" height="576">
+                </picture>
+              </div>
+
+              <!-- Vista 3: Iluminación cálida sobre muro cobre/cuero -->
+              <div class="exhibit-layer" data-view-index="2">
+                <picture>
+                  <source type="image/webp" srcset="assets/arbol-calido-800.webp 800w, assets/arbol-calido-1280.webp 1280w, assets/arbol-calido-1920.webp 1920w" sizes="(min-width: 1200px) 1200px, 100vw">
+                  <img src="assets/arbol-calido.jpg" alt="Árbol INF — Ángulo contrapicado sobre fondo cálido color cuero" loading="lazy" width="1024" height="576">
+                </picture>
+              </div>
+
+              <!-- Vista 4: Detalle macro de pliegues porcelana -->
+              <div class="exhibit-layer" data-view-index="3">
+                <picture>
+                  <source type="image/webp" srcset="assets/arbol-macro-800.webp 800w, assets/arbol-macro-1280.webp 1280w, assets/arbol-macro-1920.webp 1920w" sizes="(min-width: 1200px) 1200px, 100vw">
+                  <img src="assets/arbol-macro.jpg" alt="Árbol INF — Detalle macro de las cintas curvas acabado porcelana y eje de acero oscuro" loading="lazy" width="1024" height="576">
+                </picture>
+              </div>
+
+              <!-- Video corto de la obra -->
+              <div class="exhibit-video-layer">
+                <video
+                  data-exhibit-video
+                  data-src="assets/video-arbol.mp4"
+                  poster="assets/arbol-1-1280.webp"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Video corto giratorio de la escultura Árbol INF"
+                  class="h-full w-full object-cover"
+                ></video>
+              </div>
+
+              <div class="glass-plaque pointer-events-none absolute top-4 left-4 z-10 px-3.5 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
+                <span class="text-accent">03</span> · Arquitectura blanda
+              </div>
+
+              <div
+                class="glass-pill-bar absolute bottom-4 left-4 z-10 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1 p-1"
+                role="group"
+                aria-label="Cambiar vista de Árbol INF"
+              >
+                <button type="button" class="exhibit-view-btn" data-select-view="0" aria-pressed="true">01 Estudio</button>
+                <button type="button" class="exhibit-view-btn" data-select-view="1" aria-pressed="false">02 Lobby</button>
+                <button type="button" class="exhibit-view-btn" data-select-view="2" aria-pressed="false">03 Cálido</button>
+                <button type="button" class="exhibit-view-btn" data-select-view="3" aria-pressed="false">04 Macro</button>
+                <button type="button" class="exhibit-view-btn exhibit-video-btn inline-flex items-center gap-1.5" data-toggle-video aria-pressed="false">
+                  <span aria-hidden="true">▶</span> Video
+                </button>
+              </div>
             </div>
 
-            <div class="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6 lg:p-14">
-              <div>
-                <p class="mb-4 text-[0.66rem] uppercase tracking-monument text-accent">
-                  Arquitectura Blanda · Movimiento Continuo
-                </p>
-                <div class="flex items-baseline justify-between gap-4">
-                  <h3 class="font-serif text-3xl font-light italic text-ivory sm:text-4xl">Árbol INF</h3>
-                  <span class="text-xs uppercase tracking-editorial text-accent">2025</span>
+            <!-- Ficha Editorial Asimétrica Inferior -->
+            <div class="mt-9 grid grid-cols-1 items-start gap-8 border-t border-steel pt-8 lg:grid-cols-12 lg:gap-12">
+              <div class="lg:col-span-5">
+                <div class="flex items-baseline gap-4">
+                  <span class="font-serif text-4xl font-light text-accent">03</span>
+                  <h3 class="font-serif text-4xl font-light italic text-ivory sm:text-[2.8rem]">Árbol INF</h3>
                 </div>
-
-                <p class="mt-5 text-sm font-light leading-[1.85] text-ivory/78 sm:text-[0.98rem]">
-                  Una espiral ascendente de láminas orgánicas con acabado porcelana que giran alrededor de un eje de acero oscuro. Tensión pura entre la ligereza del pliegue y la verticalidad arquitectónica.
+                <p class="mt-4 text-sm font-light leading-[1.85] text-smoke">
+                  Una espiral ascendente de láminas orgánicas con acabado porcelana que giran alrededor de un eje de acero oscuro. Movimiento continuo congelado en materia arquitectónica.
                 </p>
-
-                <dl class="mt-8 grid grid-cols-1 gap-y-4 border-t border-steel/55 pt-6 text-xs sm:grid-cols-2 sm:gap-x-8">
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Materiales</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Acabado porcelana blanca, eje de acero oscuro</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Medidas</dt>
-                    <dd class="mt-1 font-light text-ivory/90">95 × 42 × 42 cm</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Edición</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Pieza única / Por encargo</dd>
-                  </div>
-                  <div>
-                    <dt class="uppercase tracking-editorial text-smoke">Escala</dt>
-                    <dd class="mt-1 font-light text-ivory/90">Pieza de piso / centro de espacio</dd>
-                  </div>
-                </dl>
               </div>
 
-              <div class="mt-10 pt-2">
+              <dl class="glass-plaque grid grid-cols-2 gap-x-6 gap-y-4 p-6 text-xs lg:col-span-4">
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Materiales</dt>
+                  <dd class="mt-1 font-light text-ivory">Acabado porcelana blanca, eje de acero</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Medidas</dt>
+                  <dd class="mt-1 font-light text-ivory">95 × 42 × 42 cm</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Edición</dt>
+                  <dd class="mt-1 font-light text-ivory">Única / Gran formato por encargo</dd>
+                </div>
+                <div>
+                  <dt class="uppercase tracking-editorial text-smoke">Escala</dt>
+                  <dd class="mt-1 font-light text-ivory">Piso / Vestíbulo monumental</dd>
+                </div>
+              </dl>
+
+              <div class="flex flex-col items-start lg:col-span-3 lg:items-end">
+                <span class="text-[0.68rem] uppercase tracking-editorial text-smoke">2025 · Disponible</span>
                 <button
                   type="button"
                   data-open-modal
                   data-artwork="Árbol INF (2025) — Porcelana blanca y acero"
-                  class="btn-header-cta w-full py-4 text-[0.7rem] font-medium uppercase sm:w-auto sm:px-10"
+                  class="btn-header-cta mt-5 w-full py-4 text-[0.68rem] font-medium uppercase lg:w-auto lg:px-8"
                 >
                   Consultar disponibilidad
                 </button>
@@ -1596,58 +1657,55 @@
     </section>
 
     <!-- =========================================================================
-         5) VALOR AÑADIDO — Sección oscura alterna en café #1E140E + bordes #4A3222
+         6) VALOR AÑADIDO — Fondo Lino (#EFE6D8) claro secundario
          ========================================================================= -->
     <section
       id="valor-anadido"
-      data-header-surface="dark"
+      data-header-surface="light"
       aria-labelledby="valor-heading"
-      class="w-full border-y border-steel/70 bg-graphite py-20 text-ivory sm:py-28"
+      class="w-full border-y border-steel/15 bg-cream py-24 text-obsidian sm:py-32"
     >
       <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <div class="reveal mb-14 text-center">
-          <p class="text-[0.68rem] uppercase tracking-monument text-accent">
+        <div class="reveal mb-16 text-center">
+          <p class="text-[0.68rem] uppercase tracking-monument text-leather">
             Estándar de Galería Internacional
           </p>
-          <h2 id="valor-heading" class="mt-3 font-serif text-3xl font-light text-ivory sm:text-4xl">
+          <h2 id="valor-heading" class="mt-3 font-serif text-4xl font-light text-obsidian sm:text-5xl">
             Garantía, curaduría y <em class="italic">envío asegurado</em>
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
-          <!-- Columna 1 -->
-          <div class="reveal flex flex-col items-start border-t border-steel pt-8">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.2">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-3 lg:gap-14">
+          <div class="reveal flex flex-col items-start border-t border-leather/35 pt-8">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.3">
               <path d="M12 2 19 5v6c0 5.25-3.2 9.74-7 11-3.8-1.26-7-5.75-7-11V5l7-3Z" />
               <path d="m9 12 2 2 4-4" />
             </svg>
-            <h3 class="mt-6 font-serif text-2xl font-light text-ivory">Certificado de autenticidad</h3>
-            <p class="mt-3 text-sm font-light leading-[1.8] text-smoke">
+            <h3 class="mt-6 font-serif text-2xl font-light text-obsidian">Certificado de autenticidad</h3>
+            <p class="mt-3 font-sans text-sm font-normal leading-[1.85] text-smokeDark">
               Cada obra incluye certificado físico firmado y numerado a mano por César Calderón, avalando su origen, materialidad y carácter irrepetible.
             </p>
           </div>
 
-          <!-- Columna 2 -->
-          <div class="reveal flex flex-col items-start border-t border-steel pt-8" style="transition-delay: 0.1s;">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.2">
+          <div class="reveal flex flex-col items-start border-t border-leather/35 pt-8" style="transition-delay: 0.1s;">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.3">
               <circle cx="12" cy="12" r="9" />
               <path d="M3.6 9h16.8M3.6 15h16.8" />
               <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
             </svg>
-            <h3 class="mt-6 font-serif text-2xl font-light text-ivory">Embalaje museístico internacional</h3>
-            <p class="mt-3 text-sm font-light leading-[1.8] text-smoke">
+            <h3 class="mt-6 font-serif text-2xl font-light text-obsidian">Embalaje museístico internacional</h3>
+            <p class="mt-3 font-sans text-sm font-normal leading-[1.85] text-smokeDark">
               Protección profesional a medida de grado museo, seguro internacional y seguimiento personalizado hasta su destino final.
             </p>
           </div>
 
-          <!-- Columna 3 -->
-          <div class="reveal flex flex-col items-start border-t border-steel pt-8" style="transition-delay: 0.2s;">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.2">
+          <div class="reveal flex flex-col items-start border-t border-leather/35 pt-8" style="transition-delay: 0.2s;">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.3">
               <path d="M3 21h18M5 21V7l7-4 7 4v14" />
               <path d="M9 21v-6h6v6" />
             </svg>
-            <h3 class="mt-6 font-serif text-2xl font-light text-ivory">Coleccionistas y arquitectos</h3>
-            <p class="mt-3 text-sm font-light leading-[1.8] text-smoke">
+            <h3 class="mt-6 font-serif text-2xl font-light text-obsidian">Coleccionistas y arquitectos</h3>
+            <p class="mt-3 font-sans text-sm font-normal leading-[1.85] text-smokeDark">
               Proyectos por encargo, escalas arquitectónicas y asesoría curatorial para integrar cada escultura en residencias privadas, galerías y hoteles boutique.
             </p>
           </div>
@@ -1657,43 +1715,22 @@
   </main>
 
   <!-- =========================================================================
-       FOOTER & CONTACTO DIRECTO — Ancho completo #0C0907
+       7) FOOTER & CONTACTO DIRECTO — Fondo Negro Tinta #0C0907
        ========================================================================= -->
   <footer id="contacto" data-header-surface="dark" class="w-full bg-obsidian pt-20 pb-12 text-ivory sm:pt-24">
     <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
       <div class="grid grid-cols-1 gap-12 border-b border-steel/60 pb-14 lg:grid-cols-12 lg:items-end">
-        <!-- Logo original + lema -->
+        <!-- Logo real + lema -->
         <div class="lg:col-span-5">
-          <a href="#inicio" class="group relative inline-flex flex-col items-start text-ivory" aria-label="Volver arriba — By César Calderón">
+          <a href="#inicio" class="inline-flex flex-col items-start text-ivory" aria-label="Volver arriba — By César Calderón">
             <img
-              src="logo.svg"
+              src="assets/logo-ivory.png"
               alt="By César Calderón"
-              width="172"
-              height="46"
-              data-placeholder-img
-              data-img-state="pending"
-              data-fallback-id="footer-logo-fallback"
-              class="logo-placeholder-img logo-mark h-11 w-auto object-contain"
+              width="136"
+              height="79"
+              loading="lazy"
+              class="h-14 w-auto object-contain"
             >
-            <span id="footer-logo-fallback" class="inline-flex flex-col items-start leading-none text-ivory">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 210 56"
-                class="h-8 w-auto"
-                fill="none"
-              >
-                <path
-                  d="M52 22C55 11 49 5 40 11C24 22 11 43 20 50C29 57 52 43 66 32C71 28 74 24 70 23C65 22 61 30 67 33C73 36 83 29 90 23C95 19 97 25 104 26C113 27 124 20 132 20C139 20 142 24 150 21C165 16 182 10 198 3"
-                  stroke="currentColor"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-              <span class="mt-0.5 pl-0.5 font-sans text-[0.65rem] font-normal tracking-[0.28em] uppercase">
-                BY CESAR CALDERON
-              </span>
-            </span>
             <span class="mt-4 text-[0.68rem] uppercase tracking-monument text-accent">
               Donde el arte se convierte en espacio
             </span>
@@ -1703,7 +1740,7 @@
           </p>
         </div>
 
-        <!-- Enlaces de navegación -->
+        <!-- Navegación -->
         <div class="lg:col-span-3">
           <p class="mb-4 text-[0.65rem] uppercase tracking-monument text-smoke">Explorar</p>
           <ul class="space-y-3 text-xs uppercase tracking-editorial text-ivory/85">
@@ -1747,7 +1784,6 @@
         </div>
       </div>
 
-      <!-- Pie legal -->
       <div class="mt-8 flex flex-col items-start justify-between gap-4 text-[0.68rem] uppercase tracking-editorial text-smoke sm:flex-row sm:items-center">
         <p>Escultura Contemporánea · Piezas Únicas</p>
         <p>© 2026 By César Calderón. Todos los derechos reservados.</p>
@@ -1756,7 +1792,7 @@
   </footer>
 
   <!-- =========================================================================
-       6) MODAL FUNCIONAL "SOLICITUD DE ADQUISICIÓN" (<dialog> Nativo Top-Layer)
+       8) MODAL NATIVO "SOLICITUD DE ADQUISICIÓN"
        ========================================================================= -->
   <dialog
     id="acquisition-modal"
@@ -1765,7 +1801,6 @@
     aria-labelledby="modal-title"
   >
     <div class="p-6 sm:p-10">
-      <!-- Encabezado del Modal -->
       <div class="flex items-start justify-between gap-6 border-b border-steel/70 pb-6">
         <div>
           <p class="text-[0.65rem] uppercase tracking-monument text-accent">
@@ -1787,21 +1822,13 @@
         </button>
       </div>
 
-      <!-- Vista A: Formulario de Adquisición -->
-      <form
-        id="acquisition-form"
-        action=""
-        method="POST"
-        novalidate
-        class="mt-7 space-y-5"
-      >
-        <!-- Campo honeypot invisible para protección antispam al conectar backend -->
+      <!-- Formulario -->
+      <form id="acquisition-form" action="" method="POST" novalidate class="mt-7 space-y-5">
         <div class="visually-hidden" aria-hidden="true">
           <label for="acq-website">Sitio web</label>
           <input type="text" id="acq-website" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
 
-        <!-- Nombre completo -->
         <div>
           <label for="acq-name" class="mb-2 block text-[0.68rem] uppercase tracking-editorial text-ivory/90">
             Nombre completo <span aria-hidden="true" class="text-accent">*</span>
@@ -1824,7 +1851,6 @@
           <p id="err-name" class="field-error"></p>
         </div>
 
-        <!-- Correo electrónico y País -->
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label for="acq-email" class="mb-2 block text-[0.68rem] uppercase tracking-editorial text-ivory/90">
@@ -1885,7 +1911,6 @@
           </div>
         </div>
 
-        <!-- Obra de interés (select) -->
         <div>
           <label for="acq-artwork" class="mb-2 block text-[0.68rem] uppercase tracking-editorial text-ivory/90">
             Obra de interés <span aria-hidden="true" class="text-accent">*</span>
@@ -1908,54 +1933,27 @@
           <p id="err-artwork" class="field-error"></p>
         </div>
 
-        <!-- Tipo de solicitud (fieldset + radios accesibles) -->
         <fieldset class="border-0 p-0">
           <legend class="mb-2.5 block text-[0.68rem] uppercase tracking-editorial text-ivory/90">
             Perfil de adquisición <span aria-hidden="true" class="text-accent">*</span>
           </legend>
           <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3" id="acq-type-group">
             <div>
-              <input
-                type="radio"
-                id="tipo-coleccionista"
-                name="tipo"
-                value="Coleccionista"
-                required
-                data-error="err-type"
-                class="profile-radio-input visually-hidden"
-                checked
-              >
+              <input type="radio" id="tipo-coleccionista" name="tipo" value="Coleccionista" required data-error="err-type" class="profile-radio-input visually-hidden" checked>
               <label for="tipo-coleccionista" class="profile-radio-label">Coleccionista</label>
             </div>
             <div>
-              <input
-                type="radio"
-                id="tipo-arquitecto"
-                name="tipo"
-                value="Arquitecto o diseñador"
-                required
-                data-error="err-type"
-                class="profile-radio-input visually-hidden"
-              >
+              <input type="radio" id="tipo-arquitecto" name="tipo" value="Arquitecto o diseñador" required data-error="err-type" class="profile-radio-input visually-hidden">
               <label for="tipo-arquitecto" class="profile-radio-label">Arquitecto / Diseñador</label>
             </div>
             <div>
-              <input
-                type="radio"
-                id="tipo-regalo"
-                name="tipo"
-                value="Regalo especial"
-                required
-                data-error="err-type"
-                class="profile-radio-input visually-hidden"
-              >
+              <input type="radio" id="tipo-regalo" name="tipo" value="Regalo especial" required data-error="err-type" class="profile-radio-input visually-hidden">
               <label for="tipo-regalo" class="profile-radio-label">Regalo</label>
             </div>
           </div>
           <p id="err-type" class="field-error"></p>
         </fieldset>
 
-        <!-- Mensaje -->
         <div>
           <label for="acq-message" class="mb-2 block text-[0.68rem] uppercase tracking-editorial text-ivory/90">
             Mensaje o detalles del espacio <span class="normal-case tracking-normal text-smoke">(opcional)</span>
@@ -1970,7 +1968,6 @@
           ></textarea>
         </div>
 
-        <!-- Botón de envío -->
         <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <p class="text-[0.72rem] font-light text-smoke">
             Privacidad garantizada. Respuesta directa en menos de 24 h.
@@ -1985,7 +1982,7 @@
         </div>
       </form>
 
-      <!-- Vista B: Pantalla de Agradecimiento + Botón WhatsApp prellenado -->
+      <!-- Pantalla de confirmación + WhatsApp -->
       <div id="acquisition-success" hidden class="mt-8 py-4 text-center" role="status" aria-live="polite">
         <div class="mx-auto flex h-14 w-14 items-center justify-center border border-accent text-accent">
           <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1993,11 +1990,7 @@
           </svg>
         </div>
 
-        <h2
-          id="success-heading"
-          tabindex="-1"
-          class="mt-6 font-serif text-3xl font-light text-ivory focus:outline-none sm:text-4xl"
-        >
+        <h2 id="success-heading" tabindex="-1" class="mt-6 font-serif text-3xl font-light text-ivory focus:outline-none sm:text-4xl">
           Gracias, <span id="success-client-name" class="italic text-accent">coleccionista</span>.
         </h2>
 
@@ -2039,21 +2032,15 @@
   </dialog>
 
   <!-- =========================================================================
-       JAVASCRIPT VANILLA MODERNO — Header Adaptativo, Video Hero, 3D Parallax, Modal
+       JAVASCRIPT VANILLA MODERNO
        ========================================================================= -->
   <script>
     (() => {
       'use strict';
 
-      /* -----------------------------------------------------------------------
-         CONFIGURACIÓN DEL SITIO
-         ----------------------------------------------------------------------- */
       const SITE_CONFIG = {
         whatsappBaseUrl: 'https://wa.link/sbjw9q',
-        // TODO: Para recibir solicitudes en correo electrónico sin backend propio:
-        // 1) Formspree: coloca tu endpoint aquí (ej. 'https://formspree.io/f/XXXXXXXX')
-        // 2) Netlify Forms: agrega data-netlify="true" name="adquisicion" al <form>
-        // 3) EmailJS / Backend propio: envía el objeto `payload` al hacer submit
+        // TODO: Conectar opcionalmente con Formspree, EmailJS o backend propio
         formEndpoint: '',
       };
 
@@ -2061,39 +2048,82 @@
       const isCoarsePointer = window.matchMedia('(pointer: coarse)');
 
       /* -----------------------------------------------------------------------
-         1. GESTIÓN DE IMÁGENES / LOGO CON FALLBACK SIN SALTO DE LAYOUT
+         1. PRELOADER CINEMATOGRÁFICO (CURTAIN REVEAL) → DISPARA EL HERO
          ----------------------------------------------------------------------- */
-      function initPlaceholderImages() {
-        const images = document.querySelectorAll('img[data-placeholder-img]');
-        images.forEach((img) => {
-          const fallback = document.getElementById(img.dataset.fallbackId);
+      function initPreloaderAndHero() {
+        const preloader = document.getElementById('preloader');
+        const barFill = document.getElementById('preloader-bar-fill');
+        const counter = document.getElementById('preloader-counter');
+        const visual = document.getElementById('hero-sculpture-visual');
+        const staggerEls = document.querySelectorAll('[data-hero-stagger]');
 
-          const markLoaded = () => {
-            img.dataset.imgState = 'loaded';
-            if (fallback) fallback.hidden = true;
-          };
-
-          const markError = () => {
-            img.dataset.imgState = 'error';
-            if (fallback) fallback.hidden = false;
-          };
-
-          img.addEventListener('load', () => {
-            if (img.naturalWidth > 0) markLoaded();
-            else markError();
+        const revealHero = () => {
+          if (!visual) return;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              visual.classList.add('is-focused');
+              staggerEls.forEach((el) => el.classList.add('is-visible'));
+            });
           });
+        };
 
-          img.addEventListener('error', markError);
+        if (!preloader || prefersReducedMotion.matches) {
+          if (preloader) preloader.hidden = true;
+          revealHero();
+          return;
+        }
 
-          if (img.complete) {
-            if (img.naturalWidth > 0) markLoaded();
-            else markError();
+        let progress = 0;
+        let pageLoaded = document.readyState === 'complete';
+        let finished = false;
+
+        window.addEventListener('load', () => {
+          pageLoaded = true;
+        }, { once: true });
+
+        const startTime = performance.now();
+        const MIN_DURATION = 850;
+        const MAX_DURATION = 1650;
+
+        const finishPreloader = () => {
+          if (finished) return;
+          finished = true;
+          if (barFill) barFill.style.transform = 'scaleX(1)';
+          if (counter) counter.textContent = '100';
+
+          setTimeout(() => {
+            preloader.classList.add('is-exiting');
+            preloader.setAttribute('aria-hidden', 'true');
+            revealHero();
+            setTimeout(() => {
+              preloader.hidden = true;
+            }, 1100);
+          }, 160);
+        };
+
+        const tick = (now) => {
+          if (finished) return;
+          const elapsed = now - startTime;
+          const targetCap = pageLoaded || elapsed >= MAX_DURATION ? 100 : 88;
+          const speed = pageLoaded ? 4.4 : 2.1;
+          progress = Math.min(targetCap, progress + speed);
+
+          const rounded = Math.round(progress);
+          if (barFill) barFill.style.transform = `scaleX(${(progress / 100).toFixed(3)})`;
+          if (counter) counter.textContent = String(rounded).padStart(2, '0');
+
+          if (progress >= 100 && elapsed >= MIN_DURATION) {
+            finishPreloader();
+            return;
           }
-        });
+          requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
       }
 
       /* -----------------------------------------------------------------------
-         2. HEADER ADAPTATIVO AL SCROLL (Transparente Hero / Claro #FAF6EF / Oscuro #0C0907)
+         2. HEADER "EFECTO VIDRIO" ADAPTATIVO POR SECCIÓN (OSCURA / CLARA)
          ----------------------------------------------------------------------- */
       function initAdaptiveHeader() {
         const header = document.getElementById('site-header');
@@ -2105,7 +2135,7 @@
         const updateHeaderTheme = () => {
           ticking = false;
           const probeY = header.offsetHeight * 0.55;
-          let activeSurface = 'hero';
+          let activeSurface = 'dark';
 
           for (const section of sections) {
             const rect = section.getBoundingClientRect();
@@ -2115,11 +2145,7 @@
             }
           }
 
-          if (activeSurface === 'hero') {
-            header.dataset.headerTheme = window.scrollY < 40 ? 'hero' : 'dark';
-          } else {
-            header.dataset.headerTheme = activeSurface;
-          }
+          header.dataset.headerTheme = activeSurface;
         };
 
         const onScrollOrResize = () => {
@@ -2135,47 +2161,15 @@
       }
 
       /* -----------------------------------------------------------------------
-         3. HERO: BLUR-TO-FOCUS 1.8s + REVELADO ESCALONADO DE TEXTOS
-         ----------------------------------------------------------------------- */
-      function initHeroReveal() {
-        const visual = document.getElementById('hero-sculpture-visual');
-        const staggerEls = document.querySelectorAll('[data-hero-stagger]');
-        if (!visual) return;
-
-        let revealed = false;
-        const triggerReveal = () => {
-          if (revealed) return;
-          revealed = true;
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              visual.classList.add('is-focused');
-              staggerEls.forEach((el) => el.classList.add('is-visible'));
-            });
-          });
-        };
-
-        if (prefersReducedMotion.matches) {
-          triggerReveal();
-        } else if (document.readyState === 'complete') {
-          setTimeout(triggerReveal, 60);
-        } else {
-          window.addEventListener('load', () => setTimeout(triggerReveal, 60), { once: true });
-          setTimeout(triggerReveal, 1100);
-        }
-      }
-
-      /* -----------------------------------------------------------------------
-         4. HERO: PARALLAX SUTIL CON EL CURSOR (MÁX. ±3°, SIN BRILLO DINÁMICO)
+         3. HERO: PARALLAX SUTIL AL MOUSE (MÁX. ±3°, SIN BRILLO DINÁMICO)
          ----------------------------------------------------------------------- */
       function initHero3DParallax() {
         const hero = document.getElementById('inicio');
         const tiltRig = document.getElementById('hero-tilt-rig');
-
         if (!hero || !tiltRig || prefersReducedMotion.matches) return;
 
         const MAX_TILT_DEG = 3;
         const LERP_FACTOR = 0.075;
-
         const target = { x: 0, y: 0 };
         const current = { x: 0, y: 0 };
         let rafId = null;
@@ -2209,10 +2203,8 @@
         if (!isCoarsePointer.matches) {
           hero.addEventListener('mousemove', (event) => {
             const rect = hero.getBoundingClientRect();
-            const normX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-            const normY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-            target.x = clamp(normX, -1, 1);
-            target.y = clamp(normY, -1, 1);
+            target.x = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+            target.y = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
             scheduleLoop();
           });
 
@@ -2236,157 +2228,93 @@
       }
 
       /* -----------------------------------------------------------------------
-         4B. GALERÍA: CARRUSEL NATIVO ACCESIBLE POR OBRA (LISTO PARA 3-4 VISTAS)
+         4. GALERÍA INMERSIVA: SELECTOR DE 3-4 VISTAS + VIDEO CORTO INLINE
          ----------------------------------------------------------------------- */
-      function initArtworkCarousels() {
-        const carousels = document.querySelectorAll('[data-artwork-carousel]');
-        const supportsScrollEnd = 'onscrollend' in window;
+      function initExhibitViewers() {
+        const viewers = document.querySelectorAll('[data-exhibit-viewer]');
+        const announcer = document.getElementById('a11y-announcer');
 
-        carousels.forEach((carousel) => {
-          const track = carousel.querySelector('.artwork-carousel-track');
-          const slides = Array.from(carousel.querySelectorAll('.artwork-carousel-slide'));
-          const prevBtn = carousel.querySelector('[data-direction="previous"]');
-          const nextBtn = carousel.querySelector('[data-direction="next"]');
-          const markersNav = carousel.querySelector('.artwork-carousel-markers');
-          const statusEl = carousel.querySelector('[data-carousel-status]');
+        // Pausa automática de videos fuera del viewport para cuidar rendimiento
+        const videoVisibilityObserver = 'IntersectionObserver' in window
+          ? new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                const video = entry.target.querySelector('[data-exhibit-video]');
+                if (!video) return;
+                if (!entry.isIntersecting && !video.paused) {
+                  video.pause();
+                } else if (entry.isIntersecting && entry.target.dataset.videoActive === 'true') {
+                  video.play().catch(() => {});
+                }
+              });
+            }, { threshold: 0.15 })
+          : null;
 
-          if (!track || !slides.length) return;
+        viewers.forEach((stage) => {
+          const layers = Array.from(stage.querySelectorAll('.exhibit-layer'));
+          const viewBtns = Array.from(stage.querySelectorAll('[data-select-view]'));
+          const videoBtn = stage.querySelector('[data-toggle-video]');
+          const video = stage.querySelector('[data-exhibit-video]');
 
-          carousel.dataset.slideCount = String(slides.length);
+          if (videoVisibilityObserver) videoVisibilityObserver.observe(stage);
 
-          // Actualiza etiquetas localizadas "N de M"
-          slides.forEach((slide, idx) => {
-            slide.setAttribute('aria-label', `${idx + 1} de ${slides.length}`);
-          });
+          const stopVideo = () => {
+            stage.dataset.videoActive = 'false';
+            if (videoBtn) videoBtn.setAttribute('aria-pressed', 'false');
+            if (video && !video.paused) video.pause();
+          };
 
-          if (slides.length <= 1) return;
-
-          // Genera un marcador accesible por cada vista
-          const markers = slides.map((slide, idx) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'artwork-carousel-marker';
-            btn.setAttribute('aria-label', slide.dataset.markerName || `Ir a vista ${idx + 1}`);
-            if (idx === 0) btn.setAttribute('aria-current', 'true');
-            btn.addEventListener('click', () => goToSlide(idx));
-            markersNav?.appendChild(btn);
-            return btn;
-          });
-
-          let settledIndex = 0;
-          let activeMarkerIndex = 0;
-          let pendingTarget = null;
-          let rafPending = false;
-          let debounceTimer = null;
-
-          const getNearestIndex = () => {
-            const trackCenter = track.scrollLeft + track.clientWidth / 2;
-            let closest = 0;
-            let bestDist = Infinity;
-            slides.forEach((slide, idx) => {
-              const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-              const dist = Math.abs(slideCenter - trackCenter);
-              if (dist < bestDist) {
-                bestDist = dist;
-                closest = idx;
-              }
+          const selectView = (index) => {
+            stopVideo();
+            stage.dataset.activeIndex = String(index);
+            layers.forEach((layer, idx) => {
+              layer.classList.toggle('is-active', idx === index);
             });
-            return closest;
+            viewBtns.forEach((btn) => {
+              const isMatch = Number(btn.dataset.selectView) === index;
+              btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            });
+            if (announcer) {
+              const activeBtn = viewBtns.find((b) => Number(b.dataset.selectView) === index);
+              if (activeBtn) announcer.textContent = `Mostrando vista ${activeBtn.textContent.trim()}`;
+            }
           };
 
-          const setActiveMarker = (idx) => {
-            if (idx === activeMarkerIndex) return;
-            markers[activeMarkerIndex]?.removeAttribute('aria-current');
-            markers[idx]?.setAttribute('aria-current', 'true');
-            activeMarkerIndex = idx;
-          };
+          viewBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              selectView(Number(btn.dataset.selectView));
+            });
+          });
 
-          const syncButtons = (idx) => {
-            if (slides.length >= 3) {
-              // Navegación continua en bucle para 3 o más vistas
-              if (prevBtn) prevBtn.disabled = false;
-              if (nextBtn) nextBtn.disabled = false;
+          videoBtn?.addEventListener('click', () => {
+            const isCurrentlyActive = stage.dataset.videoActive === 'true';
+            if (isCurrentlyActive) {
+              stopVideo();
+              const currentIndex = Number(stage.dataset.activeIndex || 0);
+              viewBtns.forEach((btn) => {
+                btn.setAttribute('aria-pressed', Number(btn.dataset.selectView) === currentIndex ? 'true' : 'false');
+              });
               return;
             }
-            if (prevBtn) {
-              const disablePrev = idx === 0;
-              if (disablePrev && document.activeElement === prevBtn) nextBtn?.focus();
-              prevBtn.disabled = disablePrev;
-            }
-            if (nextBtn) {
-              const disableNext = idx === slides.length - 1;
-              if (disableNext && document.activeElement === nextBtn) prevBtn?.focus();
-              nextBtn.disabled = disableNext;
-            }
-          };
 
-          const goToSlide = (targetIdx) => {
-            const total = slides.length;
-            const normalized =
-              total >= 3
-                ? ((targetIdx % total) + total) % total
-                : Math.max(0, Math.min(total - 1, targetIdx));
-            pendingTarget = normalized;
-            setActiveMarker(normalized);
-            const targetSlide = slides[normalized];
-            const delta = targetSlide.offsetLeft - track.scrollLeft;
-            track.scrollBy({
-              left: delta,
-              behavior: prefersReducedMotion.matches ? 'instant' : 'smooth',
-            });
-          };
-
-          const handleSettle = () => {
-            const idx = getNearestIndex();
-            pendingTarget = null;
-            setActiveMarker(idx);
-            syncButtons(idx);
-            if (idx !== settledIndex) {
-              settledIndex = idx;
-              if (statusEl) {
-                statusEl.textContent = `Vista ${idx + 1} de ${slides.length}`;
-              }
+            if (video && !video.getAttribute('src') && video.dataset.src) {
+              video.setAttribute('src', video.dataset.src);
+              video.load();
             }
-          };
 
-          prevBtn?.addEventListener('click', () => {
-            const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
-            goToSlide(base - 1);
+            stage.dataset.videoActive = 'true';
+            viewBtns.forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
+            videoBtn.setAttribute('aria-pressed', 'true');
+            video?.play().catch(() => {});
+
+            if (announcer) {
+              announcer.textContent = 'Reproduciendo video corto de la escultura.';
+            }
           });
-
-          nextBtn?.addEventListener('click', () => {
-            const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
-            goToSlide(base + 1);
-          });
-
-          track.addEventListener(
-            'scroll',
-            () => {
-              if (pendingTarget === null && !rafPending) {
-                rafPending = true;
-                requestAnimationFrame(() => {
-                  rafPending = false;
-                  setActiveMarker(getNearestIndex());
-                });
-              }
-              if (!supportsScrollEnd) {
-                clearTimeout(debounceTimer);
-                debounceTimer = setTimeout(handleSettle, 140);
-              }
-            },
-            { passive: true }
-          );
-
-          if (supportsScrollEnd) {
-            track.addEventListener('scrollend', handleSettle);
-          }
-
-          syncButtons(0);
         });
       }
 
       /* -----------------------------------------------------------------------
-         5. REVELADO AL SCROLL CON INTERSECTIONOBSERVER
+         5. REVELADO AL SCROLL
          ----------------------------------------------------------------------- */
       function initScrollReveals() {
         const elements = document.querySelectorAll('.reveal');
@@ -2406,14 +2334,14 @@
               }
             });
           },
-          { threshold: 0.14, rootMargin: '0px 0px -48px 0px' }
+          { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
         );
 
         elements.forEach((el) => observer.observe(el));
       }
 
       /* -----------------------------------------------------------------------
-         6. MENÚ MÓVIL (<dialog> Navigation Drawer con fallbacks cross-browser)
+         6. MENÚ MÓVIL (<dialog> Navigation Drawer)
          ----------------------------------------------------------------------- */
       function initMobileDrawer() {
         const drawer = document.getElementById('mobile-drawer');
@@ -2485,18 +2413,15 @@
 
         openBtn.addEventListener('click', openDrawer);
         closeBtn.addEventListener('click', closeDrawer);
-
         drawer.addEventListener('click', (event) => {
           if (!sheet.contains(event.target)) closeDrawer();
         });
-
         drawer.addEventListener('cancel', (event) => {
           if (event.cancelable) {
             event.preventDefault();
             closeDrawer();
           }
         });
-
         drawer.querySelectorAll('[data-drawer-link]').forEach((link) => {
           link.addEventListener('click', finalizeDrawerClose);
         });
@@ -2546,7 +2471,6 @@
 
         async function closeModalSmoothly() {
           if (!dialog.open || dialog.hasAttribute('data-closing')) return;
-
           if (!supportsTopLayerExit()) {
             dialog.setAttribute('data-closing', '');
             const animations = dialog.getAnimations({ subtree: false });
@@ -2559,7 +2483,6 @@
             if (!dialog.hasAttribute('data-closing')) return;
             dialog.removeAttribute('data-closing');
           }
-
           dialog.close();
         }
 
@@ -2578,9 +2501,7 @@
           resetToFormView();
 
           if (preselectedArtwork && artworkSelect) {
-            const match = Array.from(artworkSelect.options).find(
-              (opt) => opt.value === preselectedArtwork
-            );
+            const match = Array.from(artworkSelect.options).find((opt) => opt.value === preselectedArtwork);
             if (match) {
               artworkSelect.value = preselectedArtwork;
               clearFieldError(artworkSelect);
@@ -2594,9 +2515,7 @@
         }
 
         document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
-          trigger.addEventListener('click', () => {
-            openModal(trigger.dataset.artwork || '');
-          });
+          trigger.addEventListener('click', () => openModal(trigger.dataset.artwork || ''));
         });
 
         closeBtn.addEventListener('click', closeModalSmoothly);
@@ -2619,21 +2538,14 @@
             );
           };
           let pressedOutside = false;
-          dialog.addEventListener('pointerdown', (event) => {
-            pressedOutside = isOutside(event);
-          });
+          dialog.addEventListener('pointerdown', (event) => { pressedOutside = isOutside(event); });
           dialog.addEventListener('pointerup', (event) => {
-            if (pressedOutside && isOutside(event)) {
-              closeModalSmoothly();
-            }
+            if (pressedOutside && isOutside(event)) closeModalSmoothly();
           });
         }
 
-        dialog.addEventListener('close', () => {
-          dialog.returnValue = '';
-        });
+        dialog.addEventListener('close', () => { dialog.returnValue = ''; });
 
-        /* --- Validación accesible en español --- */
         const validators = {
           nombre: (value) => {
             const trimmed = value.trim();
@@ -2644,8 +2556,7 @@
           email: (value) => {
             const trimmed = value.trim();
             if (!trimmed) return 'Por favor, ingresa tu correo electrónico.';
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-            if (!emailRegex.test(trimmed)) {
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
               return 'Ingresa un correo electrónico válido (ejemplo@dominio.com).';
             }
             return '';
@@ -2656,19 +2567,14 @@
             if (trimmed.length < 2) return 'Ingresa el nombre completo de tu país.';
             return '';
           },
-          obra: (value) => {
-            if (!value) return 'Selecciona la obra o proyecto de tu interés.';
-            return '';
-          },
+          obra: (value) => (!value ? 'Selecciona la obra o proyecto de tu interés.' : ''),
         };
 
         function announcePolite(message) {
           if (!announcer || !message) return;
           clearTimeout(announceTimer);
           announcer.textContent = '';
-          announceTimer = setTimeout(() => {
-            announcer.textContent = message;
-          }, 350);
+          announceTimer = setTimeout(() => { announcer.textContent = message; }, 350);
         }
 
         function showFieldError(field, message, shouldAnnounce = false) {
@@ -2717,28 +2623,22 @@
               validateField(field, true);
             }
           });
-
           field.addEventListener('input', () => {
             dirtyFields.add(field);
-            if (field.getAttribute('aria-invalid') === 'true') {
-              validateField(field, false);
-            }
+            if (field.getAttribute('aria-invalid') === 'true') validateField(field, false);
           });
-
           field.addEventListener('change', () => {
             dirtyFields.add(field);
             validateField(field, true);
           });
         });
 
-        /* --- Envío del formulario y enlace a WhatsApp --- */
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
 
           let firstInvalid = null;
           trackedFields.forEach((field) => {
-            const valid = validateField(field, false);
-            if (!valid && !firstInvalid) firstInvalid = field;
+            if (!validateField(field, false) && !firstInvalid) firstInvalid = field;
           });
 
           const selectedType = form.querySelector('input[name="tipo"]:checked');
@@ -2775,7 +2675,6 @@
             mensaje: String(formData.get('mensaje') || '').trim(),
           };
 
-          // TODO: Conexión opcional con Formspree, EmailJS o API propia.
           if (SITE_CONFIG.formEndpoint) {
             try {
               await fetch(SITE_CONFIG.formEndpoint, {
@@ -2796,9 +2695,7 @@
             `• Obra de interés: ${payload.obra}`,
             `• Correo: ${payload.email}`,
           ];
-          if (payload.mensaje) {
-            lines.push(`• Comentarios: ${payload.mensaje}`);
-          }
+          if (payload.mensaje) lines.push(`• Comentarios: ${payload.mensaje}`);
           lastWhatsappMessage = lines.join('\n');
 
           const separator = SITE_CONFIG.whatsappBaseUrl.includes('?') ? '&' : '?';
@@ -2813,7 +2710,6 @@
           successPanel.hidden = false;
           submitBtn.disabled = false;
           submitBtn.textContent = originalBtnLabel;
-
           successHeading.focus();
         });
 
@@ -2824,9 +2720,7 @@
             const prevText = copySummaryBtn.textContent;
             copySummaryBtn.textContent = 'Mensaje copiado ✓';
             announcePolite('Mensaje copiado al portapapeles.');
-            setTimeout(() => {
-              copySummaryBtn.textContent = prevText;
-            }, 2400);
+            setTimeout(() => { copySummaryBtn.textContent = prevText; }, 2400);
           } catch {
             announcePolite('No se pudo copiar automáticamente.');
           }
@@ -2843,11 +2737,10 @@
       /* -----------------------------------------------------------------------
          INICIALIZACIÓN
          ----------------------------------------------------------------------- */
-      initPlaceholderImages();
+      initPreloaderAndHero();
       initAdaptiveHeader();
-      initHeroReveal();
       initHero3DParallax();
-      initArtworkCarousels();
+      initExhibitViewers();
       initScrollReveals();
       initMobileDrawer();
       initAcquisitionModal();
