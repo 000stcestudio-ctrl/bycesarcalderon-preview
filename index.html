@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>By César Calderón — Escultura · Diseño · Interiorismo</title>
   <meta name="description" content="Esculturas contemporáneas en resina, acero y porcelana del artista guatemalteco César Calderón. Donde el arte se convierte en espacio. Piezas únicas con envíos globales.">
-  <meta name="theme-color" content="#0B0B0C">
+  <meta name="theme-color" content="#0C0907">
 
   <!-- Open Graph para compartir con coleccionistas y arquitectos -->
   <meta property="og:title" content="By César Calderón — Donde el arte se convierte en espacio">
@@ -25,15 +25,15 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#0B0B0C',
-            graphite: '#161618',
-            gallery: '#F6F4EF',
-            cream: '#E7DDCB',
-            porcelain: '#ECEBE8',
-            steel: '#3A3B3E',
-            ivory: '#F2EFE9',
-            smoke: '#8E8D8A',
-            accent: '#B08D57',
+            obsidian: '#0C0907',
+            graphite: '#1E140E',
+            gallery: '#FAF6EF',
+            cream: '#EFE6D8',
+            porcelain: '#FAF6EF',
+            steel: '#4A3222',
+            ivory: '#F5EFE4',
+            smoke: '#B9A58E',
+            accent: '#C8962E',
             jade: '#5E8C6A',
           },
           fontFamily: {
@@ -54,17 +54,17 @@
        DESIGN TOKENS — Sistema Cromático y Ritmo Editorial By César Calderón
        ========================================================================= */
     :root {
-      --obsidian: #0B0B0C;
-      --graphite: #161618;
-      --gallery: #F6F4EF;
-      --cream: #E7DDCB;
-      --porcelain: #ECEBE8;
-      --steel: #3A3B3E;
-      --ivory: #F2EFE9;
-      --smoke: #8E8D8A;
-      --smoke-on-light: #4D4C48; /* Contraste WCAG AA+ sobre Blanco Galería */
-      --accent: #B08D57;
-      --accent-on-light: #7D5E30; /* Contraste WCAG AA+ sobre Blanco Galería */
+      --obsidian: #0C0907;
+      --graphite: #1E140E;
+      --gallery: #FAF6EF;
+      --cream: #EFE6D8;
+      --porcelain: #FAF6EF;
+      --steel: #4A3222;
+      --ivory: #F5EFE4;
+      --smoke: #B9A58E;
+      --smoke-on-light: #5C4735; /* Contraste WCAG AA+ sobre Blanco Galería */
+      --accent: #C8962E;
+      --accent-on-light: #8A6418; /* Contraste WCAG AA+ sobre Blanco Galería */
       --jade: #5E8C6A;
 
       --ease-museum: cubic-bezier(0.16, 1, 0.3, 1);
@@ -137,16 +137,16 @@
        HEADER FIJO TRANSLÚCIDO
        ========================================================================= */
     .site-header {
-      background: rgba(11, 11, 12, 0.68);
+      background: rgba(12, 9, 7, 0.72);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(245, 239, 228, 0.09);
       transition: background-color 0.6s var(--ease-museum), border-color 0.6s var(--ease-museum);
     }
 
     .site-header.is-scrolled {
-      background: rgba(11, 11, 12, 0.9);
-      border-bottom-color: rgba(176, 141, 87, 0.22);
+      background: rgba(12, 9, 7, 0.92);
+      border-bottom-color: rgba(200, 150, 46, 0.28);
     }
 
     .nav-link {
@@ -155,7 +155,7 @@
       font-weight: 400;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(242, 239, 233, 0.82);
+      color: rgba(245, 239, 228, 0.84);
       transition: color 0.35s ease;
     }
 
@@ -214,8 +214,8 @@
       background: linear-gradient(
         112deg,
         transparent 20%,
-        rgba(176, 141, 87, 0.34) 48%,
-        rgba(242, 239, 233, 0.25) 52%,
+        rgba(200, 150, 46, 0.36) 48%,
+        rgba(245, 239, 228, 0.26) 52%,
         transparent 78%
       );
       transform: translateX(-130%);
@@ -234,7 +234,7 @@
 
     .btn-luxury-sheen:hover {
       border-color: var(--accent);
-      background-color: #141416;
+      background-color: var(--graphite);
     }
 
     /* =========================================================================
@@ -244,8 +244,8 @@
       min-height: 100svh;
       background-color: var(--obsidian);
       background-image:
-        radial-gradient(ellipse 68% 58% at 50% 24%, rgba(176, 141, 87, 0.11) 0%, rgba(22, 22, 24, 0.36) 46%, rgba(11, 11, 12, 0) 78%),
-        radial-gradient(circle at 50% 100%, rgba(58, 59, 62, 0.14) 0%, rgba(11, 11, 12, 0) 55%);
+        radial-gradient(ellipse 68% 58% at 50% 24%, rgba(200, 150, 46, 0.13) 0%, rgba(30, 20, 14, 0.48) 46%, rgba(12, 9, 7, 0) 78%),
+        radial-gradient(circle at 50% 100%, rgba(74, 50, 34, 0.22) 0%, rgba(12, 9, 7, 0) 58%);
     }
 
     /* Escenario con perspectiva 3D */
@@ -301,9 +301,9 @@
       opacity: 0.85;
       background: radial-gradient(
         circle 280px at var(--light-x, 50%) var(--light-y, 42%),
-        rgba(242, 239, 233, 0.82) 0%,
-        rgba(176, 141, 87, 0.44) 34%,
-        rgba(94, 140, 106, 0.12) 55%,
+        rgba(245, 239, 228, 0.84) 0%,
+        rgba(200, 150, 46, 0.46) 34%,
+        rgba(94, 140, 106, 0.1) 55%,
         transparent 74%
       );
       transition: opacity 0.6s ease;
@@ -317,9 +317,9 @@
       border-radius: 50%;
       background: radial-gradient(
         ellipse at center,
-        rgba(176, 141, 87, 0.16) 0%,
-        rgba(242, 239, 233, 0.08) 32%,
-        rgba(0, 0, 0, 0.85) 68%,
+        rgba(200, 150, 46, 0.18) 0%,
+        rgba(245, 239, 228, 0.08) 32%,
+        rgba(12, 9, 7, 0.88) 68%,
         transparent 100%
       );
       filter: blur(14px);
@@ -364,7 +364,7 @@
       position: relative;
       width: 1px;
       height: 44px;
-      background: rgba(242, 239, 233, 0.16);
+      background: rgba(245, 239, 228, 0.18);
       overflow: hidden;
     }
 
@@ -441,7 +441,7 @@
     }
 
     .artwork-card:hover {
-      border-color: rgba(176, 141, 87, 0.35);
+      border-color: rgba(200, 150, 46, 0.42);
     }
 
     /* Manejo limpio de imágenes placeholder con fallback visual (CLS = 0, compatible con loading="lazy") */
@@ -482,13 +482,13 @@
     dialog.acquisition-dialog {
       margin: auto;
       padding: 0;
-      border: 1px solid rgba(176, 141, 87, 0.3);
+      border: 1px solid rgba(200, 150, 46, 0.35);
       background-color: var(--graphite);
       color: var(--ivory);
       width: min(620px, calc(100vw - 1.5rem));
       max-height: min(92svh, 860px);
       overflow-y: auto;
-      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      box-shadow: 0 32px 96px rgba(12, 9, 7, 0.82), 0 0 0 1px rgba(245, 239, 228, 0.05);
 
       opacity: 0;
       transition-property: opacity, transform, display, overlay;
@@ -510,7 +510,7 @@
     dialog.acquisition-dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
-      background-color: rgba(11, 11, 12, 0);
+      background-color: rgba(12, 9, 7, 0);
       backdrop-filter: blur(0px);
       -webkit-backdrop-filter: blur(0px);
       transition-property: background-color, backdrop-filter, display, overlay;
@@ -530,7 +530,7 @@
     }
 
     dialog.acquisition-dialog[open]:not([data-closing])::backdrop {
-      background-color: rgba(11, 11, 12, 0.84);
+      background-color: rgba(12, 9, 7, 0.84);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -541,7 +541,7 @@
       }
 
       dialog.acquisition-dialog[open]:not([data-closing])::backdrop {
-        background-color: rgba(11, 11, 12, 0);
+        background-color: rgba(12, 9, 7, 0);
         backdrop-filter: blur(0px);
         -webkit-backdrop-filter: blur(0px);
       }
@@ -588,7 +588,7 @@
     .Drawer::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
-      background: #0B0B0C;
+      background: #0C0907;
       opacity: calc(var(--drawer-backdrop) * 0.82);
     }
 
@@ -623,7 +623,7 @@
       flex-direction: column;
       height: 100svh;
       background: var(--obsidian);
-      border-left: 1px solid rgba(176, 141, 87, 0.22);
+      border-left: 1px solid rgba(200, 150, 46, 0.28);
       color: var(--ivory);
       overflow-y: auto;
       scroll-snap-align: end;
@@ -663,37 +663,37 @@
       line-height: 1.45;
       min-height: 48px;
       padding: 0.72rem 0.95rem;
-      background-color: rgba(11, 11, 12, 0.75);
+      background-color: rgba(12, 9, 7, 0.76);
       color: var(--ivory);
-      border: 1px solid rgba(242, 239, 233, 0.22);
+      border: 1px solid rgba(245, 239, 228, 0.22);
       border-radius: 0;
       transition: border-color 0.3s ease, background-color 0.3s ease;
     }
 
     .form-input::placeholder {
-      color: rgba(142, 141, 138, 0.78);
+      color: rgba(185, 165, 142, 0.76);
     }
 
     .form-input:hover {
-      border-color: rgba(242, 239, 233, 0.42);
+      border-color: rgba(245, 239, 228, 0.42);
     }
 
     .form-input:focus {
       border-color: var(--accent);
-      background-color: rgba(11, 11, 12, 0.96);
+      background-color: rgba(12, 9, 7, 0.96);
     }
 
     select.form-input {
       appearance: none;
       padding-right: 2.75rem;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B08D57' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C8962E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 1rem center;
     }
 
     select.form-input option {
-      background-color: #161618;
-      color: #F2EFE9;
+      background-color: #1E140E;
+      color: #F5EFE4;
     }
 
     /* Estado de error sincronizado (solo tras interacción o intento de envío) */
@@ -724,9 +724,9 @@
       text-align: center;
       min-height: 48px;
       padding: 0.65rem 0.75rem;
-      border: 1px solid rgba(242, 239, 233, 0.2);
-      background: rgba(11, 11, 12, 0.55);
-      color: rgba(242, 239, 233, 0.82);
+      border: 1px solid rgba(245, 239, 228, 0.2);
+      background: rgba(12, 9, 7, 0.58);
+      color: rgba(245, 239, 228, 0.84);
       font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -735,13 +735,13 @@
     }
 
     .profile-radio-label:hover {
-      border-color: rgba(176, 141, 87, 0.6);
+      border-color: rgba(200, 150, 46, 0.65);
       color: var(--ivory);
     }
 
     .profile-radio-input:checked + .profile-radio-label {
       border-color: var(--accent);
-      background: rgba(176, 141, 87, 0.16);
+      background: rgba(200, 150, 46, 0.18);
       color: var(--ivory);
     }
 
@@ -935,7 +935,7 @@
       <!-- Foco cenital arquitectónico decorativo -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute top-0 left-1/2 h-[65vh] w-[min(92vw,960px)] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(242,239,233,0.065)_0%,rgba(176,141,87,0.035)_38%,transparent_72%)]"
+        class="pointer-events-none absolute top-0 left-1/2 h-[65vh] w-[min(92vw,960px)] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(245,239,228,0.07)_0%,rgba(200,150,46,0.045)_38%,transparent_72%)]"
       ></div>
 
       <div class="relative z-10 mx-auto grid w-full max-w-[1380px] flex-1 grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12 lg:px-14">
@@ -995,7 +995,7 @@
             <div
               id="hero-aura-layer"
               aria-hidden="true"
-              class="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_54%_44%,rgba(176,141,87,0.14)_0%,rgba(94,140,106,0.06)_36%,transparent_72%)] blur-2xl"
+              class="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_54%_44%,rgba(200,150,46,0.16)_0%,rgba(74,50,34,0.12)_38%,transparent_72%)] blur-2xl"
             ></div>
 
             <!-- Contenedor de la escultura que ejecuta el efecto Blur-to-Focus de 1.8s -->
@@ -1024,40 +1024,40 @@
                 <svg viewBox="0 0 820 520" class="h-full w-full max-h-[52vh] drop-shadow-[0_34px_42px_rgba(0,0,0,0.9)]" fill="none">
                   <defs>
                     <linearGradient id="lacquerBody" x1="80" y1="360" x2="730" y2="190" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#191A1C" />
-                      <stop offset="28%" stop-color="#09090B" />
-                      <stop offset="56%" stop-color="#292B2E" />
-                      <stop offset="78%" stop-color="#0D0E10" />
-                      <stop offset="100%" stop-color="#222427" />
+                      <stop offset="0%" stop-color="#1E140E" />
+                      <stop offset="28%" stop-color="#0C0907" />
+                      <stop offset="56%" stop-color="#332318" />
+                      <stop offset="78%" stop-color="#120C09" />
+                      <stop offset="100%" stop-color="#291B13" />
                     </linearGradient>
                     <linearGradient id="champagneRim" x1="120" y1="340" x2="710" y2="175" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#B08D57" stop-opacity="0.18" />
-                      <stop offset="45%" stop-color="#F2EFE9" stop-opacity="0.72" />
-                      <stop offset="78%" stop-color="#B08D57" stop-opacity="0.65" />
-                      <stop offset="100%" stop-color="#F2EFE9" stop-opacity="0.22" />
+                      <stop offset="0%" stop-color="#C8962E" stop-opacity="0.22" />
+                      <stop offset="45%" stop-color="#F5EFE4" stop-opacity="0.76" />
+                      <stop offset="78%" stop-color="#C8962E" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="#F5EFE4" stop-opacity="0.24" />
                     </linearGradient>
                     <radialGradient id="jadeHelmetGlow" cx="0.5" cy="0.35" r="0.55">
-                      <stop offset="0%" stop-color="#76B186" stop-opacity="0.88" />
-                      <stop offset="45%" stop-color="#5E8C6A" stop-opacity="0.36" />
-                      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0" />
+                      <stop offset="0%" stop-color="#76B186" stop-opacity="0.82" />
+                      <stop offset="45%" stop-color="#5E8C6A" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#0C0907" stop-opacity="0" />
                     </radialGradient>
                     <linearGradient id="specularSheen" x1="250" y1="310" x2="580" y2="265" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#F2EFE9" stop-opacity="0" />
-                      <stop offset="45%" stop-color="#F2EFE9" stop-opacity="0.46" />
-                      <stop offset="100%" stop-color="#B08D57" stop-opacity="0" />
+                      <stop offset="0%" stop-color="#F5EFE4" stop-opacity="0" />
+                      <stop offset="45%" stop-color="#F5EFE4" stop-opacity="0.48" />
+                      <stop offset="100%" stop-color="#C8962E" stop-opacity="0" />
                     </linearGradient>
                   </defs>
 
                   <!-- Líneas arquitectónicas sutiles de proporción de galería -->
-                  <line x1="90" y1="452" x2="730" y2="452" stroke="#B08D57" stroke-opacity="0.18" stroke-width="0.75" />
-                  <circle cx="430" cy="255" r="196" stroke="#F2EFE9" stroke-opacity="0.045" stroke-width="0.8" />
+                  <line x1="90" y1="452" x2="730" y2="452" stroke="#C8962E" stroke-opacity="0.22" stroke-width="0.75" />
+                  <circle cx="430" cy="255" r="196" stroke="#F5EFE4" stroke-opacity="0.055" stroke-width="0.8" />
 
                   <!-- Brazo derecho lejano elevado -->
                   <path
                     d="M598 294C640 278 686 244 714 202C724 186 734 168 747 166C756 165 760 176 752 192C738 218 708 265 656 306L598 294Z"
-                    fill="#121315"
+                    fill="#18100B"
                     stroke="url(#champagneRim)"
-                    stroke-opacity="0.35"
+                    stroke-opacity="0.38"
                     stroke-width="1"
                   />
 
@@ -1072,7 +1072,7 @@
                   <!-- Pierna posterior ligeramente en perspectiva -->
                   <path
                     d="M174 321C192 304 224 302 252 314C282 326 318 329 354 326"
-                    stroke="#F2EFE9"
+                    stroke="#F5EFE4"
                     stroke-opacity="0.28"
                     stroke-width="2"
                     stroke-linecap="round"
@@ -1095,15 +1095,15 @@
                   />
                   <path
                     d="M402 178C432 224 476 252 526 270"
-                    stroke="#F2EFE9"
-                    stroke-opacity="0.4"
+                    stroke="#F5EFE4"
+                    stroke-opacity="0.42"
                     stroke-width="2.4"
                     stroke-linecap="round"
                   />
                   <path
                     d="M484 326C514 316 552 318 584 334"
-                    stroke="#B08D57"
-                    stroke-opacity="0.45"
+                    stroke="#C8962E"
+                    stroke-opacity="0.52"
                     stroke-width="2"
                     stroke-linecap="round"
                   />
@@ -1150,7 +1150,7 @@
     </section>
 
     <!-- =========================================================================
-         3) SECCIÓN "QUIÉN SOY" — Sala luminosa (Blanco Galería #F6F4EF) + Conversión
+         3) SECCIÓN "QUIÉN SOY" — Sala luminosa (Blanco Galería #FAF6EF) + Conversión
          ========================================================================= -->
     <section
       id="quien-soy"
@@ -1163,7 +1163,7 @@
           <!-- Columna Izquierda: Retrato del Artista -->
           <figure class="reveal lg:col-span-5">
             <div class="relative overflow-hidden border border-obsidian/10 bg-cream/60 p-3 sm:p-4">
-              <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#E9E4DA]">
+              <div class="relative aspect-[4/5] w-full overflow-hidden bg-cream">
                 <!-- REEMPLAZAR: Coloca aquí una fotografía editorial del escultor César Calderón en su taller -->
                 <img
                   src="PLACEHOLDER_ARTISTA.jpg"
@@ -1180,34 +1180,34 @@
                 <!-- Fallback arquitectónico elegante si aún no se agrega la foto del artista -->
                 <div
                   id="artist-fallback"
-                  class="flex h-full w-full flex-col justify-between bg-[radial-gradient(circle_at_35%_25%,#F6F4EF_0%,#E7DDCB_58%,#D8CCB7_100%)] p-8 text-obsidian"
+                  class="flex h-full w-full flex-col justify-between bg-[radial-gradient(circle_at_35%_25%,#FAF6EF_0%,#EFE6D8_58%,#DFD3BF_100%)] p-8 text-obsidian"
                 >
-                  <div class="flex items-center justify-between text-[0.62rem] uppercase tracking-monument text-[#4D4C48]">
+                  <div class="flex items-center justify-between text-[0.62rem] uppercase tracking-monument text-[#5C4735]">
                     <span>Estudio · GT</span>
                     <span>Archivo 2026</span>
                   </div>
 
                   <div class="my-auto flex flex-col items-center text-center">
                     <svg aria-hidden="true" viewBox="0 0 180 220" class="h-44 w-auto text-obsidian/80" fill="none">
-                      <rect x="28" y="18" width="124" height="184" stroke="#7D5E30" stroke-opacity="0.4" stroke-width="0.9" />
-                      <line x1="90" y1="18" x2="90" y2="202" stroke="#0B0B0C" stroke-opacity="0.12" stroke-width="0.8" />
-                      <circle cx="90" cy="84" r="24" stroke="#0B0B0C" stroke-width="1.2" />
-                      <path d="M52 178C56 138 71 120 90 120C109 120 124 138 128 178" stroke="#0B0B0C" stroke-width="1.2" />
-                      <path d="M40 162C74 146 106 146 140 162" stroke="#B08D57" stroke-width="1" stroke-dasharray="3 4" />
+                      <rect x="28" y="18" width="124" height="184" stroke="#8A6418" stroke-opacity="0.42" stroke-width="0.9" />
+                      <line x1="90" y1="18" x2="90" y2="202" stroke="#0C0907" stroke-opacity="0.12" stroke-width="0.8" />
+                      <circle cx="90" cy="84" r="24" stroke="#0C0907" stroke-width="1.2" />
+                      <path d="M52 178C56 138 71 120 90 120C109 120 124 138 128 178" stroke="#0C0907" stroke-width="1.2" />
+                      <path d="M40 162C74 146 106 146 140 162" stroke="#C8962E" stroke-width="1" stroke-dasharray="3 4" />
                     </svg>
                     <p class="mt-5 font-serif text-xl italic text-obsidian/80">César Calderón</p>
-                    <p class="mt-1 text-[0.65rem] uppercase tracking-editorial text-[#4D4C48]">
+                    <p class="mt-1 text-[0.65rem] uppercase tracking-editorial text-[#5C4735]">
                       Retrato en estudio
                     </p>
                   </div>
 
-                  <div class="border-t border-obsidian/10 pt-3 text-center text-[0.62rem] uppercase tracking-editorial text-[#4D4C48]">
+                  <div class="border-t border-obsidian/10 pt-3 text-center text-[0.62rem] uppercase tracking-editorial text-[#5C4735]">
                     Escultura Contemporánea
                   </div>
                 </div>
               </div>
             </div>
-            <figcaption class="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-editorial text-[#4D4C48]">
+            <figcaption class="mt-4 flex items-center justify-between text-[0.68rem] uppercase tracking-editorial text-[#5C4735]">
               <span>César Calderón · Estudio</span>
               <span>Ciudad de Guatemala</span>
             </figcaption>
@@ -1215,7 +1215,7 @@
 
           <!-- Columna Derecha: Manifiesto -->
           <div class="reveal lg:col-span-7" style="transition-delay: 0.16s;">
-            <p class="mb-5 flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-monument text-[#7D5E30]">
+            <p class="mb-5 flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-monument text-[#8A6418]">
               <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
               Manifiesto · El Artista
             </p>
@@ -1239,15 +1239,15 @@
             <!-- Disciplina y materialidad -->
             <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-obsidian/12 pt-8 sm:grid-cols-3">
               <div>
-                <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#7D5E30]">Materiales</dt>
+                <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#8A6418]">Materiales</dt>
                 <dd class="mt-1.5 font-serif text-lg text-obsidian">Resina, Acero, Porcelana</dd>
               </div>
               <div>
-                <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#7D5E30]">Ediciones</dt>
+                <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#8A6418]">Ediciones</dt>
                 <dd class="mt-1.5 font-serif text-lg text-obsidian">Piezas únicas numeradas</dd>
               </div>
               <div class="col-span-2 sm:col-span-1">
-                <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#7D5E30]">Alcance</dt>
+                <dt class="text-[0.65rem] font-medium uppercase tracking-editorial text-[#8A6418]">Alcance</dt>
                 <dd class="mt-1.5 font-serif text-lg text-obsidian">Colecciones privadas globales</dd>
               </div>
             </dl>
@@ -1270,7 +1270,7 @@
             >
               Comprar Ahora / Adquirir Obra
             </button>
-            <p class="mt-4 text-[0.7rem] uppercase tracking-editorial text-[#4D4C48]">
+            <p class="mt-4 text-[0.7rem] uppercase tracking-editorial text-[#5C4735]">
               Respuesta personal en menos de 24 h
             </p>
           </div>
@@ -1279,7 +1279,7 @@
     </section>
 
     <!-- =========================================================================
-         4) GALERÍA CURADA — Fondo Obsidiana (#0B0B0C)
+         4) GALERÍA CURADA — Fondo Obsidiana (#0C0907)
          ========================================================================= -->
     <section
       id="galeria"
@@ -1311,7 +1311,7 @@
         <div class="gallery-grid grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <!-- OBRA 1: Inmersión I (Pieza destacada en formato amplio) -->
           <article class="artwork-card reveal group flex flex-col border border-ivory/10 bg-graphite/60 lg:col-span-7">
-            <div class="relative aspect-[16/11] w-full overflow-hidden bg-[#0E0E10]">
+            <div class="relative aspect-[16/11] w-full overflow-hidden bg-[#140E0A]">
               <div class="artwork-media-inner relative h-full w-full">
                 <!-- REEMPLAZAR: Fotografía de alta resolución de "Inmersión I" (buzo/nadador en resina negra) -->
                 <img
@@ -1329,25 +1329,25 @@
                 <!-- Fallback visual curado para Obra 1 -->
                 <div
                   id="obra-1-fallback"
-                  class="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_55%_32%,rgba(176,141,87,0.16)_0%,rgba(22,22,24,0.85)_48%,#0B0B0C_100%)] p-8"
+                  class="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_55%_32%,rgba(200,150,46,0.18)_0%,rgba(30,20,14,0.88)_48%,#0C0907_100%)] p-8"
                 >
                   <svg aria-hidden="true" viewBox="0 0 600 380" class="h-full w-full max-w-[460px]" fill="none">
-                    <ellipse cx="310" cy="316" rx="180" ry="18" fill="#000000" fill-opacity="0.72" />
+                    <ellipse cx="310" cy="316" rx="180" ry="18" fill="#0C0907" fill-opacity="0.78" />
                     <path
                       d="M72 224C90 212 114 214 146 226C198 242 252 232 304 226C348 220 396 200 442 214C470 222 496 230 508 250C516 266 502 288 476 292C446 296 414 274 374 282C312 296 244 294 176 274C132 260 92 248 72 238C64 234 65 228 72 224Z"
-                      fill="#121315"
-                      stroke="#B08D57"
-                      stroke-opacity="0.55"
+                      fill="#18100B"
+                      stroke="#C8962E"
+                      stroke-opacity="0.6"
                       stroke-width="1.2"
                     />
                     <path
                       d="M366 218C332 204 300 174 282 132C270 106 266 86 278 86C290 86 300 112 316 144C334 178 364 196 394 206"
-                      fill="#121315"
-                      stroke="#F2EFE9"
+                      fill="#18100B"
+                      stroke="#F5EFE4"
                       stroke-opacity="0.45"
                       stroke-width="1.2"
                     />
-                    <ellipse cx="476" cy="234" rx="22" ry="9" fill="#5E8C6A" fill-opacity="0.42" />
+                    <ellipse cx="476" cy="234" rx="22" ry="9" fill="#5E8C6A" fill-opacity="0.4" />
                   </svg>
                 </div>
               </div>
@@ -1398,7 +1398,7 @@
 
           <!-- OBRA 2: Inversión (Formato vertical escultórico) -->
           <article class="artwork-card reveal group flex flex-col border border-ivory/10 bg-graphite/60 lg:col-span-5 lg:mt-16" style="transition-delay: 0.12s;">
-            <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#ECEBE8]">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-porcelain">
               <div class="artwork-media-inner relative h-full w-full">
                 <!-- REEMPLAZAR: Fotografía de alta resolución de "Inversión" (figura invertida en marco de acero crudo) -->
                 <img
@@ -1416,16 +1416,16 @@
                 <!-- Fallback visual curado para Obra 2 (figura invertida sobre marco de acero) -->
                 <div
                   id="obra-2-fallback"
-                  class="flex h-full w-full items-end justify-center bg-[radial-gradient(circle_at_50%_26%,#F6F4EF_0%,#ECEBE8_62%,#DDD9D0_100%)] px-8 pt-8"
+                  class="flex h-full w-full items-end justify-center bg-[radial-gradient(circle_at_50%_26%,#FAF6EF_0%,#EFE6D8_65%,#E1D4C0_100%)] px-8 pt-8"
                 >
                   <svg aria-hidden="true" viewBox="0 0 360 440" class="h-full w-full max-w-[300px]" fill="none">
                     <!-- Marco de acero crudo -->
-                    <path d="M56 440V256H304V440" stroke="#2D2E31" stroke-width="16" stroke-linejoin="miter" />
-                    <path d="M56 440V256H304V440" stroke="#56585D" stroke-width="1.5" />
+                    <path d="M56 440V256H304V440" stroke="#3B271B" stroke-width="16" stroke-linejoin="miter" />
+                    <path d="M56 440V256H304V440" stroke="#6E4E37" stroke-width="1.5" />
                     <!-- Piernas erguidas en resina negra -->
                     <path
                       d="M164 42C162 110 156 176 164 248H196C204 176 198 110 196 42C196 34 184 34 180 42C176 34 164 34 164 42Z"
-                      fill="#111113"
+                      fill="#120C09"
                     />
                     <!-- Torso invertido y brazos disolviéndose en resina translúcida -->
                     <path
@@ -1434,9 +1434,9 @@
                     />
                     <defs>
                       <linearGradient id="smokeDissolve" x1="180" y1="256" x2="180" y2="396" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#111113" />
-                        <stop offset="52%" stop-color="#3A3B3E" stop-opacity="0.82" />
-                        <stop offset="100%" stop-color="#ECEBE8" stop-opacity="0.4" />
+                        <stop offset="0%" stop-color="#120C09" />
+                        <stop offset="52%" stop-color="#4A3222" stop-opacity="0.82" />
+                        <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0.4" />
                       </linearGradient>
                     </defs>
                   </svg>
@@ -1507,15 +1507,15 @@
                 <!-- Fallback visual curado para Obra 3 (espiral de cintas porcelana sobre eje acero) -->
                 <div
                   id="obra-3-fallback"
-                  class="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#FFFFFF_0%,#F6F4EF_58%,#E5E3DD_100%)] p-8"
+                  class="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#FFFFFF_0%,#FAF6EF_58%,#EFE6D8_100%)] p-8"
                 >
                   <svg aria-hidden="true" viewBox="0 0 360 440" class="h-full w-full max-w-[300px]" fill="none">
-                    <ellipse cx="180" cy="404" rx="108" ry="14" fill="#0B0B0C" fill-opacity="0.11" />
+                    <ellipse cx="180" cy="404" rx="108" ry="14" fill="#0C0907" fill-opacity="0.11" />
                     <!-- Eje de acero oscuro -->
-                    <line x1="180" y1="68" x2="180" y2="394" stroke="#232427" stroke-width="5.5" stroke-linecap="round" />
+                    <line x1="180" y1="68" x2="180" y2="394" stroke="#362418" stroke-width="5.5" stroke-linecap="round" />
                     <!-- Espiral ascendente de cintas de porcelana blanca -->
                     <path d="M90 388C98 338 148 334 180 356C212 378 262 380 272 346C282 312 228 294 180 302C132 310 104 282 116 254C128 226 172 232 214 246C246 256 260 226 238 202C216 178 156 184 134 162C116 144 148 118 184 126C214 132 222 106 198 86C182 72 174 52 186 28" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" />
-                    <path d="M90 388C98 338 148 334 180 356C212 378 262 380 272 346C282 312 228 294 180 302C132 310 104 282 116 254C128 226 172 232 214 246C246 256 260 226 238 202C216 178 156 184 134 162C116 144 148 118 184 126C214 132 222 106 198 86C182 72 174 52 186 28" stroke="#D8D6D0" stroke-width="2" stroke-linecap="round" />
+                    <path d="M90 388C98 338 148 334 180 356C212 378 262 380 272 346C282 312 228 294 180 302C132 310 104 282 116 254C128 226 172 232 214 246C246 256 260 226 238 202C216 178 156 184 134 162C116 144 148 118 184 126C214 132 222 106 198 86C182 72 174 52 186 28" stroke="#DFD5C5" stroke-width="2" stroke-linecap="round" />
                   </svg>
                 </div>
               </div>
@@ -1595,7 +1595,7 @@
         <div class="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
           <!-- Columna 1 -->
           <div class="reveal flex flex-col items-start border-t border-accent/35 pt-8">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.2">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.2">
               <path d="M12 2 19 5v6c0 5.25-3.2 9.74-7 11-3.8-1.26-7-5.75-7-11V5l7-3Z" />
               <path d="m9 12 2 2 4-4" />
             </svg>
@@ -1607,7 +1607,7 @@
 
           <!-- Columna 2 -->
           <div class="reveal flex flex-col items-start border-t border-accent/35 pt-8" style="transition-delay: 0.1s;">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.2">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.2">
               <circle cx="12" cy="12" r="9" />
               <path d="M3.6 9h16.8M3.6 15h16.8" />
               <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
@@ -1620,7 +1620,7 @@
 
           <!-- Columna 3 -->
           <div class="reveal flex flex-col items-start border-t border-accent/35 pt-8" style="transition-delay: 0.2s;">
-            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B08D57" stroke-width="1.2">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8962E" stroke-width="1.2">
               <path d="M3 21h18M5 21V7l7-4 7 4v14" />
               <path d="M9 21v-6h6v6" />
             </svg>
