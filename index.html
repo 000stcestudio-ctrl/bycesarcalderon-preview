@@ -335,29 +335,14 @@
     }
 
     /* =========================================================================
-       2) HERO — Fondo plano #0C0907 + único foco cálido sutil + video 1.8s
+       2) HERO — Fondo plano #0C0907, fotografía real con blur-to-focus 1.8s
        ========================================================================= */
     .hero-section {
       min-height: 100svh;
       background-color: var(--obsidian);
-      background-image: radial-gradient(
-        ellipse 62% 52% at 50% 34%,
-        rgba(200, 150, 46, 0.12) 0%,
-        rgba(12, 9, 7, 0) 70%
-      );
     }
 
-    @media (min-width: 1024px) {
-      .hero-section {
-        background-image: radial-gradient(
-          ellipse 54% 56% at 66% 48%,
-          rgba(200, 150, 46, 0.12) 0%,
-          rgba(12, 9, 7, 0) 68%
-        );
-      }
-    }
-
-    /* Escenario con perspectiva 3D */
+    /* Escenario con perspectiva 3D suave (máx. ±3°) */
     .hero-stage {
       perspective: 1200px;
       transform-style: preserve-3d;
@@ -379,7 +364,7 @@
       .hero-sculpture-visual {
         filter: blur(20px);
         opacity: 0.4;
-        transform: scale(1.05);
+        transform: scale(1.03);
         transition:
           filter 1.8s var(--ease-museum),
           opacity 1.8s var(--ease-museum),
@@ -401,20 +386,20 @@
       }
     }
 
-    /* Iluminación cálida sutil que sigue al cursor sobre el video */
-    .hero-dynamic-light {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      mix-blend-mode: soft-light;
-      opacity: 0.65;
-      background: radial-gradient(
-        circle 260px at var(--light-x, 50%) var(--light-y, 44%),
-        rgba(245, 239, 228, 0.55) 0%,
-        rgba(200, 150, 46, 0.28) 38%,
-        transparent 72%
+    /* Fusión radial de bordes para integrar la foto con el fondo plano #0C0907 */
+    .hero-image-blend {
+      -webkit-mask-image: radial-gradient(
+        ellipse 51% 51% at 50% 49%,
+        #000 78%,
+        rgba(0, 0, 0, 0.92) 86%,
+        transparent 99%
       );
-      transition: opacity 0.6s ease;
+      mask-image: radial-gradient(
+        ellipse 51% 51% at 50% 49%,
+        #000 78%,
+        rgba(0, 0, 0, 0.92) 86%,
+        transparent 99%
+      );
     }
 
     /* Entrada escalonada de textos del Hero tras el desenfoque */
@@ -490,34 +475,143 @@
     }
 
     /* =========================================================================
-       GALERÍA CURADA — Zoom sutil y desenfoque de las piezas vecinas
+       GALERÍA CURADA — Zoom suave 1.03 (600 ms) y carrusel listo para 3-4 vistas
        ========================================================================= */
     .artwork-card {
       border: 1px solid rgba(74, 50, 34, 0.62);
       background-color: var(--graphite);
-      transition:
-        opacity 0.75s var(--ease-museum),
-        filter 0.75s var(--ease-museum),
-        border-color 0.55s ease;
+      transition: border-color 0.55s ease;
     }
 
     .artwork-media-inner {
-      transition: transform 1.2s var(--ease-museum);
+      transition: transform 600ms var(--ease-museum);
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .gallery-grid:has(.artwork-card:hover) .artwork-card:not(:hover) {
-        opacity: 0.42;
-        filter: blur(2.5px);
-      }
-
       .artwork-card:hover .artwork-media-inner {
-        transform: scale(1.045);
+        transform: scale(1.03);
       }
     }
 
     .artwork-card:hover {
       border-color: var(--accent);
+    }
+
+    /* Estructura de carrusel nativo (CSS Scroll Snap) preparada para 3-4 vistas por obra */
+    .artwork-carousel {
+      position: relative;
+      width: 100%;
+    }
+
+    .artwork-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      touch-action: manipulation;
+    }
+
+    .artwork-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .artwork-carousel-track {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .artwork-carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      overflow: hidden;
+    }
+
+    .artwork-carousel[data-slide-count="1"] .artwork-carousel-controls,
+    .artwork-carousel[data-slide-count="1"] .artwork-carousel-markers {
+      display: none;
+    }
+
+    .artwork-carousel-controls {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.75rem;
+      pointer-events: none;
+    }
+
+    .artwork-carousel-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid rgba(74, 50, 34, 0.85);
+      background-color: rgba(12, 9, 7, 0.78);
+      color: var(--ivory);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .artwork-carousel-btn:hover:not(:disabled) {
+      border-color: var(--accent-hover);
+      background-color: var(--obsidian);
+      color: var(--accent-hover);
+    }
+
+    .artwork-carousel-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .artwork-carousel-markers {
+      position: absolute;
+      right: 0;
+      bottom: 0.75rem;
+      left: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      pointer-events: none;
+    }
+
+    .artwork-carousel-marker {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .artwork-carousel-marker::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(245, 239, 228, 0.75);
+      background-color: rgba(12, 9, 7, 0.55);
+      transition: width 0.3s var(--ease-museum), background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .artwork-carousel-marker[aria-current="true"]::before {
+      width: 22px;
+      border-color: var(--accent);
+      background-color: var(--accent);
     }
 
     /* Manejo limpio de imágenes placeholder con fallback visual (CLS = 0) */
@@ -1010,7 +1104,7 @@
 
   <main id="contenido-principal" class="w-full">
     <!-- =========================================================================
-         2) HERO — Fondo plano #0C0907, único foco cálido sutil y video real
+         2) HERO — Fondo plano #0C0907, fotografía real Inmersión I y blur-to-focus 1.8s
          ========================================================================= -->
     <section
       id="inicio"
@@ -1020,7 +1114,7 @@
     >
       <div class="relative z-10 mx-auto grid w-full max-w-[1200px] flex-1 grid-cols-1 items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-12">
         <!-- Columna de Texto Editorial -->
-        <div class="order-2 flex flex-col items-start lg:order-1 lg:col-span-6 xl:col-span-5">
+        <div class="order-2 flex flex-col items-start lg:order-1 lg:col-span-5">
           <p
             data-hero-stagger
             style="transition-delay: 0.45s;"
@@ -1068,52 +1162,37 @@
           </div>
         </div>
 
-        <!-- Columna Derecha: Video hero_inmersion.mp4 con poster hero_inmersion.jpg -->
-        <div class="hero-stage order-1 flex flex-col items-center justify-center lg:order-2 lg:col-span-6 xl:col-span-7">
-          <div id="hero-tilt-rig" class="hero-tilt-rig relative w-full max-w-[640px]">
-            <div id="hero-sculpture-visual" class="hero-sculpture-visual relative mx-auto aspect-[16/10] w-full overflow-hidden bg-obsidian">
-              <!-- REEMPLAZAR / ARCHIVOS DE VIDEO: coloca hero_inmersion.mp4 y hero_inmersion.jpg junto a index.html -->
-              <video
-                id="hero-video"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                poster="hero_inmersion.jpg"
-                width="960"
-                height="600"
-                aria-label="Inmersión I — Video escultórico de César Calderón"
-                class="relative z-10 h-full w-full object-cover object-center"
-              >
-                <source src="hero_inmersion.mp4" type="video/mp4">
-              </video>
-
-              <!-- Iluminación cálida sutil que sigue al cursor sobre el video -->
-              <div id="hero-dynamic-light" class="hero-dynamic-light z-20" aria-hidden="true"></div>
-
-              <!-- Control discreto accesible para pausar/reanudar el video en bucle -->
-              <button
-                id="hero-video-toggle"
-                type="button"
-                aria-label="Pausar video"
-                class="absolute right-3 bottom-3 z-30 border border-steel/80 bg-obsidian/75 px-3 py-1.5 text-[0.6rem] uppercase tracking-editorial text-smoke transition-colors hover:border-accentHover hover:text-ivory"
-              >
-                Pausar
-              </button>
+        <!-- Columna Derecha: Fotografía real "Inmersión I" centrada (max-height 70vh, object-fit contain) -->
+        <div class="hero-stage order-1 flex flex-col items-center justify-center lg:order-2 lg:col-span-7">
+          <div id="hero-tilt-rig" class="hero-tilt-rig relative flex w-full items-center justify-center">
+            <div id="hero-sculpture-visual" class="hero-sculpture-visual flex w-full items-center justify-center">
+              <picture class="flex w-full items-center justify-center">
+                <source
+                  type="image/webp"
+                  srcset="assets/hero-inmersion-800.webp 800w, assets/hero-inmersion-1280.webp 1280w, assets/hero-inmersion-1920.webp 1920w"
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                >
+                <img
+                  id="hero-sculpture-img"
+                  src="assets/hero-inmersion.jpg"
+                  alt="Inmersión I, escultura en resina epóxica negra de una figura suspendida en el aire, por César Calderón"
+                  fetchpriority="high"
+                  width="1024"
+                  height="576"
+                  class="hero-image-blend mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain"
+                >
+              </picture>
             </div>
           </div>
 
-          <!-- Etiqueta curatorial discreta bajo la pieza protagonista -->
-          <div
+          <!-- Etiqueta curatorial bajo la escultura protagonista -->
+          <p
             data-hero-stagger
             style="transition-delay: 1.3s;"
-            class="hero-stagger mt-5 flex items-center gap-4 text-[0.65rem] uppercase tracking-monument text-smoke"
+            class="hero-stagger mt-5 text-center text-[0.68rem] uppercase tracking-monument text-smoke"
           >
-            <span>Inmersión I</span>
-            <span aria-hidden="true" class="h-px w-5 bg-accent/60"></span>
-            <span>Resina Epóxica Negra · Pieza Única</span>
-          </div>
+            Inmersión I — Resina epóxica negra · Pieza única
+          </p>
         </div>
       </div>
 
@@ -1142,7 +1221,12 @@
       class="w-full bg-gallery py-28 text-ink sm:py-36 lg:py-44"
     >
       <div class="mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <!-- NOTA: layout editorial centrado de una columna mientras no se incorpore retrato real -->
+        <!-- REEMPLAZAR: PLACEHOLDER_ARTISTA.jpg — Retrato real del escultor César Calderón (oculto mientras no haya foto real; sin marco beige) -->
+        <template id="artist-portrait-placeholder">
+          <img src="PLACEHOLDER_ARTISTA.jpg" alt="Retrato de César Calderón en su estudio" loading="lazy" width="640" height="800">
+        </template>
+
+        <!-- Layout editorial centrado de una columna mientras no se incorpore retrato real -->
         <div class="reveal mx-auto flex max-w-[740px] flex-col items-center text-center">
           <p class="mb-6 flex items-center justify-center gap-4 text-[0.7rem] font-medium uppercase tracking-monument text-[#8A6418]">
             <span aria-hidden="true" class="inline-block h-px w-8 bg-accent"></span>
@@ -1240,35 +1324,83 @@
 
         <!-- Cuadrícula Asimétrica de Galería -->
         <div class="gallery-grid grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <!-- OBRA 1: Inmersión I -->
+          <!-- OBRA 1: Inmersión I (Fotografía real + carrusel listo para 3-4 vistas) -->
           <article class="artwork-card reveal group flex flex-col lg:col-span-7">
-            <div class="relative aspect-[16/11] w-full overflow-hidden bg-obsidian">
-              <div class="artwork-media-inner relative h-full w-full">
-                <!-- REEMPLAZAR: Fotografía de alta resolución de "Inmersión I" (buzo/nadador en resina negra) -->
-                <img
-                  src="PLACEHOLDER_OBRA_1.jpg"
-                  alt="Inmersión I — Escultura en resina epóxica negra brillante suspendida en el aire por César Calderón"
-                  loading="lazy"
-                  width="960"
-                  height="660"
-                  data-placeholder-img
-                  data-img-state="pending"
-                  data-fallback-id="obra-1-fallback"
-                  class="absolute inset-0 z-10 h-full w-full object-cover object-center"
+            <div
+              class="artwork-carousel aspect-[4/5] w-full overflow-hidden bg-gallery"
+              data-artwork-carousel
+              data-slide-count="1"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Vistas de Inmersión I"
+            >
+              <!-- Controles Anterior / Siguiente (visibles automáticamente al añadir 2-4 vistas) -->
+              <div class="artwork-carousel-controls">
+                <button
+                  type="button"
+                  data-direction="previous"
+                  aria-label="Vista anterior de Inmersión I"
+                  class="artwork-carousel-btn"
                 >
-
-                <!-- Fallback cálido minimalista mientras no se coloque PLACEHOLDER_OBRA_1.jpg -->
-                <div
-                  id="obra-1-fallback"
-                  class="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(ellipse_at_55%_42%,rgba(200,150,46,0.12)_0%,#1E140E_52%,#0C0907_100%)] p-8 text-center"
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-direction="next"
+                  aria-label="Siguiente vista de Inmersión I"
+                  class="artwork-carousel-btn"
                 >
-                  <span class="font-serif text-3xl font-light italic text-ivory/85">Inmersión I</span>
-                  <span class="mt-2 text-[0.64rem] uppercase tracking-monument text-smoke">Fotografía de obra · 01</span>
-                </div>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
               </div>
-              <span class="pointer-events-none absolute top-5 left-5 border border-steel bg-obsidian/85 px-3 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
+
+              <!-- Pista deslizable con Scroll Snap nativo (añade más .artwork-carousel-slide para 3-4 vistas) -->
+              <div class="artwork-carousel-track h-full w-full" tabindex="0" role="group" aria-label="Galería de vistas de Inmersión I">
+                <!-- Vista 1 -->
+                <div
+                  class="artwork-carousel-slide h-full w-full"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label="1 de 1"
+                  data-marker-name="Vista 1 de Inmersión I"
+                >
+                  <div class="artwork-media-inner relative h-full w-full">
+                    <picture class="block h-full w-full">
+                      <source
+                        type="image/webp"
+                        srcset="assets/galeria-inmersion-800.webp 800w, assets/galeria-inmersion-1280.webp 1280w, assets/galeria-inmersion-1920.webp 1920w"
+                        sizes="(min-width: 1024px) 58vw, 100vw"
+                      >
+                      <img
+                        src="assets/galeria-inmersion.jpg"
+                        alt="Inmersión I — Vista en galería iluminada de la escultura en resina epóxica negra por César Calderón"
+                        loading="lazy"
+                        width="1024"
+                        height="576"
+                        class="h-full w-full object-cover object-[54%_50%]"
+                      >
+                    </picture>
+                  </div>
+                </div>
+
+                <!--
+                  PARA AÑADIR VISTAS 2, 3 Y 4 DE ESTA OBRA:
+                  Duplica el bloque .artwork-carousel-slide anterior con tus nuevas fotos
+                  (ej. assets/galeria-inmersion-vista-2-800.webp / 1280 / 1920).
+                  El script detectará las vistas nuevas y activará flechas e indicadores automáticamente.
+                -->
+              </div>
+
+              <span class="pointer-events-none absolute top-5 left-5 z-20 border border-steel bg-obsidian/85 px-3 py-1.5 text-[0.62rem] uppercase tracking-editorial text-ivory">
                 01 / Pieza única
               </span>
+
+              <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
+              <nav class="artwork-carousel-markers" aria-label="Seleccionar vista de Inmersión I"></nav>
             </div>
 
             <div class="flex flex-1 flex-col justify-between p-7 sm:p-9">
@@ -2003,77 +2135,45 @@
       }
 
       /* -----------------------------------------------------------------------
-         3. HERO: BLUR-TO-FOCUS 1.8s + CONTROL ACCESIBLE DEL VIDEO
+         3. HERO: BLUR-TO-FOCUS 1.8s + REVELADO ESCALONADO DE TEXTOS
          ----------------------------------------------------------------------- */
-      function initHeroRevealAndVideo() {
+      function initHeroReveal() {
         const visual = document.getElementById('hero-sculpture-visual');
         const staggerEls = document.querySelectorAll('[data-hero-stagger]');
-        const video = document.getElementById('hero-video');
-        const toggleBtn = document.getElementById('hero-video-toggle');
+        if (!visual) return;
 
-        if (visual) {
-          let revealed = false;
-          const triggerReveal = () => {
-            if (revealed) return;
-            revealed = true;
+        let revealed = false;
+        const triggerReveal = () => {
+          if (revealed) return;
+          revealed = true;
+          requestAnimationFrame(() => {
             requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                visual.classList.add('is-focused');
-                staggerEls.forEach((el) => el.classList.add('is-visible'));
-              });
+              visual.classList.add('is-focused');
+              staggerEls.forEach((el) => el.classList.add('is-visible'));
             });
-          };
-
-          if (prefersReducedMotion.matches) {
-            triggerReveal();
-          } else if (document.readyState === 'complete') {
-            setTimeout(triggerReveal, 60);
-          } else {
-            window.addEventListener('load', () => setTimeout(triggerReveal, 60), { once: true });
-            setTimeout(triggerReveal, 1100);
-          }
-        }
-
-        if (video && toggleBtn) {
-          const syncButtonLabel = () => {
-            const isPaused = video.paused;
-            toggleBtn.textContent = isPaused ? 'Reproducir' : 'Pausar';
-            toggleBtn.setAttribute('aria-label', isPaused ? 'Reproducir video' : 'Pausar video');
-          };
-
-          if (prefersReducedMotion.matches) {
-            video.pause();
-            syncButtonLabel();
-          } else {
-            video.play().catch(() => {
-              syncButtonLabel();
-            });
-          }
-
-          toggleBtn.addEventListener('click', () => {
-            if (video.paused) {
-              video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
           });
+        };
 
-          video.addEventListener('play', syncButtonLabel);
-          video.addEventListener('pause', syncButtonLabel);
+        if (prefersReducedMotion.matches) {
+          triggerReveal();
+        } else if (document.readyState === 'complete') {
+          setTimeout(triggerReveal, 60);
+        } else {
+          window.addEventListener('load', () => setTimeout(triggerReveal, 60), { once: true });
+          setTimeout(triggerReveal, 1100);
         }
       }
 
       /* -----------------------------------------------------------------------
-         4. HERO: PARALLAX 3D SUAVE CON EL CURSOR + LERP + LUZ CÁLIDA
+         4. HERO: PARALLAX SUTIL CON EL CURSOR (MÁX. ±3°, SIN BRILLO DINÁMICO)
          ----------------------------------------------------------------------- */
       function initHero3DParallax() {
         const hero = document.getElementById('inicio');
         const tiltRig = document.getElementById('hero-tilt-rig');
-        const lightLayer = document.getElementById('hero-dynamic-light');
 
         if (!hero || !tiltRig || prefersReducedMotion.matches) return;
 
-        const MAX_TILT_DEG = 8;
+        const MAX_TILT_DEG = 3;
         const LERP_FACTOR = 0.075;
 
         const target = { x: 0, y: 0 };
@@ -2088,18 +2188,11 @@
 
           const rotY = current.x * MAX_TILT_DEG;
           const rotX = -current.y * MAX_TILT_DEG;
-          const shiftX = current.x * 12;
-          const shiftY = current.y * 9;
+          const shiftX = current.x * 6;
+          const shiftY = current.y * 5;
 
           tiltRig.style.transform =
             `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px, 0)`;
-
-          if (lightLayer) {
-            const lightX = (50 + current.x * 34).toFixed(1);
-            const lightY = (44 + current.y * 30).toFixed(1);
-            lightLayer.style.setProperty('--light-x', `${lightX}%`);
-            lightLayer.style.setProperty('--light-y', `${lightY}%`);
-          }
 
           const delta = Math.abs(target.x - current.x) + Math.abs(target.y - current.y);
           if (delta > 0.0012) {
@@ -2133,13 +2226,163 @@
             'deviceorientation',
             (event) => {
               if (event.gamma === null || event.beta === null) return;
-              target.x = clamp(event.gamma / 34, -0.75, 0.75);
-              target.y = clamp((event.beta - 45) / 38, -0.75, 0.75);
+              target.x = clamp(event.gamma / 45, -1, 1);
+              target.y = clamp((event.beta - 45) / 45, -1, 1);
               scheduleLoop();
             },
             { passive: true }
           );
         }
+      }
+
+      /* -----------------------------------------------------------------------
+         4B. GALERÍA: CARRUSEL NATIVO ACCESIBLE POR OBRA (LISTO PARA 3-4 VISTAS)
+         ----------------------------------------------------------------------- */
+      function initArtworkCarousels() {
+        const carousels = document.querySelectorAll('[data-artwork-carousel]');
+        const supportsScrollEnd = 'onscrollend' in window;
+
+        carousels.forEach((carousel) => {
+          const track = carousel.querySelector('.artwork-carousel-track');
+          const slides = Array.from(carousel.querySelectorAll('.artwork-carousel-slide'));
+          const prevBtn = carousel.querySelector('[data-direction="previous"]');
+          const nextBtn = carousel.querySelector('[data-direction="next"]');
+          const markersNav = carousel.querySelector('.artwork-carousel-markers');
+          const statusEl = carousel.querySelector('[data-carousel-status]');
+
+          if (!track || !slides.length) return;
+
+          carousel.dataset.slideCount = String(slides.length);
+
+          // Actualiza etiquetas localizadas "N de M"
+          slides.forEach((slide, idx) => {
+            slide.setAttribute('aria-label', `${idx + 1} de ${slides.length}`);
+          });
+
+          if (slides.length <= 1) return;
+
+          // Genera un marcador accesible por cada vista
+          const markers = slides.map((slide, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'artwork-carousel-marker';
+            btn.setAttribute('aria-label', slide.dataset.markerName || `Ir a vista ${idx + 1}`);
+            if (idx === 0) btn.setAttribute('aria-current', 'true');
+            btn.addEventListener('click', () => goToSlide(idx));
+            markersNav?.appendChild(btn);
+            return btn;
+          });
+
+          let settledIndex = 0;
+          let activeMarkerIndex = 0;
+          let pendingTarget = null;
+          let rafPending = false;
+          let debounceTimer = null;
+
+          const getNearestIndex = () => {
+            const trackCenter = track.scrollLeft + track.clientWidth / 2;
+            let closest = 0;
+            let bestDist = Infinity;
+            slides.forEach((slide, idx) => {
+              const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+              const dist = Math.abs(slideCenter - trackCenter);
+              if (dist < bestDist) {
+                bestDist = dist;
+                closest = idx;
+              }
+            });
+            return closest;
+          };
+
+          const setActiveMarker = (idx) => {
+            if (idx === activeMarkerIndex) return;
+            markers[activeMarkerIndex]?.removeAttribute('aria-current');
+            markers[idx]?.setAttribute('aria-current', 'true');
+            activeMarkerIndex = idx;
+          };
+
+          const syncButtons = (idx) => {
+            if (slides.length >= 3) {
+              // Navegación continua en bucle para 3 o más vistas
+              if (prevBtn) prevBtn.disabled = false;
+              if (nextBtn) nextBtn.disabled = false;
+              return;
+            }
+            if (prevBtn) {
+              const disablePrev = idx === 0;
+              if (disablePrev && document.activeElement === prevBtn) nextBtn?.focus();
+              prevBtn.disabled = disablePrev;
+            }
+            if (nextBtn) {
+              const disableNext = idx === slides.length - 1;
+              if (disableNext && document.activeElement === nextBtn) prevBtn?.focus();
+              nextBtn.disabled = disableNext;
+            }
+          };
+
+          const goToSlide = (targetIdx) => {
+            const total = slides.length;
+            const normalized =
+              total >= 3
+                ? ((targetIdx % total) + total) % total
+                : Math.max(0, Math.min(total - 1, targetIdx));
+            pendingTarget = normalized;
+            setActiveMarker(normalized);
+            const targetSlide = slides[normalized];
+            const delta = targetSlide.offsetLeft - track.scrollLeft;
+            track.scrollBy({
+              left: delta,
+              behavior: prefersReducedMotion.matches ? 'instant' : 'smooth',
+            });
+          };
+
+          const handleSettle = () => {
+            const idx = getNearestIndex();
+            pendingTarget = null;
+            setActiveMarker(idx);
+            syncButtons(idx);
+            if (idx !== settledIndex) {
+              settledIndex = idx;
+              if (statusEl) {
+                statusEl.textContent = `Vista ${idx + 1} de ${slides.length}`;
+              }
+            }
+          };
+
+          prevBtn?.addEventListener('click', () => {
+            const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+            goToSlide(base - 1);
+          });
+
+          nextBtn?.addEventListener('click', () => {
+            const base = pendingTarget !== null ? pendingTarget : getNearestIndex();
+            goToSlide(base + 1);
+          });
+
+          track.addEventListener(
+            'scroll',
+            () => {
+              if (pendingTarget === null && !rafPending) {
+                rafPending = true;
+                requestAnimationFrame(() => {
+                  rafPending = false;
+                  setActiveMarker(getNearestIndex());
+                });
+              }
+              if (!supportsScrollEnd) {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(handleSettle, 140);
+              }
+            },
+            { passive: true }
+          );
+
+          if (supportsScrollEnd) {
+            track.addEventListener('scrollend', handleSettle);
+          }
+
+          syncButtons(0);
+        });
       }
 
       /* -----------------------------------------------------------------------
@@ -2602,8 +2845,9 @@
          ----------------------------------------------------------------------- */
       initPlaceholderImages();
       initAdaptiveHeader();
-      initHeroRevealAndVideo();
+      initHeroReveal();
       initHero3DParallax();
+      initArtworkCarousels();
       initScrollReveals();
       initMobileDrawer();
       initAcquisitionModal();
